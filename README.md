@@ -1,0 +1,56 @@
+# Sakura Card Captors: Gran día de los deportes (Game Boy Color)
+
+Parche no oficial que traduce del japonés al español latinoamericano el juego de Game Boy Color
+*Cardcaptor Sakura: Tomoeda Shōgakkō Daiundōkai* (MTO, 2000).
+
+Incluye los diálogos, los menús, los rótulos dibujados como gráficos, las reglas de las pruebas,
+los perfiles, el álbum y el editor de postales, que ahora escribe con alfabeto español.
+
+## Capturas
+
+| ![Pantalla de título del equipo blanco](docs/capturas/titulo_blanco.png) | ![Pantalla de título del equipo rojo](docs/capturas/titulo_rojo.png) | ![Menú principal](docs/capturas/menu.png) |
+|:-:|:-:|:-:|
+| ![Escena de la historia](docs/capturas/historia.png) | ![Lista de pruebas](docs/capturas/pruebas.png) | ![Reglas de una prueba](docs/capturas/reglas.png) |
+| ![Carrera de 100 metros](docs/capturas/carrera.png) | ![Editor de postales con alfabeto español](docs/capturas/postales.png) | ![Ceremonia de premios](docs/capturas/premio.png) |
+
+## Cómo aplicar el parche
+
+Este repositorio **no contiene el juego**. Necesitas tu propia copia de la ROM japonesa:
+
+| | ROM original | ROM traducida |
+|---|---|---|
+| Tamaño | 2 097 152 bytes | 2 097 152 bytes |
+| CRC32 | `f78f7998` | `286a704d` |
+| SHA-1 | `1809154979b289750b572a61da1dc93b1b76360f` | `5acdcbf91272a8b584fe8cf8f8e8effe93934960` |
+
+1. Abre un aplicador de parches BPS, como Flips o Rom Patcher JS.
+2. Elige `patch/sakura_es.bps` y tu ROM original.
+3. Juega el archivo resultante en un emulador o en un cartucho para Game Boy Color.
+
+## Compilar desde el código
+
+Con Python 3 (sin dependencias), guarda la ROM original como `rom.gbc` en esta carpeta y ejecuta:
+
+```
+python -X utf8 tools/build.py
+```
+
+Los resultados quedan en `build/`. Los textos están en `src/script_es.txt` y las letras en `src/font*.txt`.
+
+## Notas de la traducción
+
+- Los nombres siguen el doblaje latinoamericano. Donde no encontré una fuente oficial, la elección es
+  propia: «Primaria Tomoeda», los nombres de las pruebas y personajes menores como Rei y Youko.
+- El logotipo es un rótulo propio con el título latinoamericano, no el logotipo oficial.
+- Se probó en emulador. Falta probar en consola real, el modo de dos jugadores con cable y la
+  Game Boy Printer.
+
+## Créditos
+
+- Método de trabajo: skill [translate-retro-game](https://github.com/mtlgames/translate-retro-game), de mtlgames.
+- Emulador de pruebas: [gbemu-cli](https://github.com/gopherbone/gbemu-cli), basado en [SameBoy](https://github.com/LIJI32/SameBoy), de Lior Halphon.
+- Aviso de IA: la traducción, los gráficos y el código se hicieron con ayuda de inteligencia artificial
+  (Claude, de Anthropic) y pueden contener errores.
+
+Proyecto de fans, sin fines de lucro y sin relación con CLAMP, Kodansha, NEP21 ni MTO, dueños de sus
+respectivas obras.

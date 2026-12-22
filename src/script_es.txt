@@ -1,0 +1,566 @@
+# Dialogo en espanol latinoamericano.
+# [grupo:indice opciones]  una linea en blanco = esperar boton y pasar de pagina.
+# El texto se ajusta solo al ancho del cuadro (3 renglones). "|" fuerza un renglon nuevo.
+# <key> espera boton, <F1> pausa corta, <F8> espera la animacion, <sndNN> sonido,
+# <tabN> salta a la columna N, {EQUIPO} y {NOMBRE} se rellenan en el juego.
+# end=page (normal) | end=key | end=none | end=F3
+
+[00:000]
+En esta prueba te mueves con la cruz: izquierda y derecha.
+
+Si chocas con las paredes o con los baches del suelo, perderás velocidad.
+
+¡Muévete con cuidado para no frenarte!
+
+[01:000]
+¡En esta prueba solo necesitas un botón!
+
+Usa A o B, el que prefieras, ¡y presiónalo con buen ritmo!
+
+El truco es empezar lento y acelerar poco a poco.
+
+Si pierdes el ritmo o presionas demasiado rápido, te caerás. ¡Ten cuidado!
+
+[02:000]
+En esta prueba se corre igual que en los 100 metros.
+
+¡Para subir a la viga de equilibrio, presiona arriba!
+
+Sobre la viga, presiona A y B de forma alternada.
+
+Si te tambaleas, deja de presionar y recupera el equilibrio.
+
+<F8>¡Para pasar por las llantas, corre mientras presionas abajo!
+
+En la carrera de costales, ¡presiona A o B justo al ritmo de los saltos!
+
+[03:000]
+En esta prueba usarás tres acciones.
+
+Botón A: jalón fuerte.|Botón B: jalón suave.
+
+Presiona la cruz hacia atrás para plantarte firme.
+
+Si el rival da un jalón fuerte, plántate firme.
+
+Si da un jalón suave, responde con uno fuerte.
+
+Y si se planta firme, usa el jalón suave.
+
+¡Gana quien jale más la cuerda hacia su lado!
+
+[04:000]
+En esta prueba se corre igual que en los 100 metros.
+
+Al llegar a donde cuelgan los panes, te detendrás sola.
+
+Muévete a los lados para apuntar al pan que se balancea, ¡y salta con arriba!
+
+Si no apuntas bien, tirarás el pan.
+
+¡Come todo el pan que puedas y corre a la meta!
+
+[05:000]
+En esta prueba, presiona A y B siguiendo las marcas que salen en pantalla.
+
+Las marcas irán cada vez más rápido. ¡No te quedes atrás!
+
+Si pierdes el ritmo o te equivocas de botón, se caerán.
+
+[06:000]
+En esta prueba se corre igual que en los 100 metros.
+
+Al acercarte a tu relevo, empezará el pase de la estafeta.
+
+Durante el pase, muévete a los lados con la cruz...<key>|¡y entrega la estafeta con A!
+
+[07:000]
+En esta prueba se usan A, B y abajo en la cruz.
+
+A: atrapar la gorra.|B: embestir.|Abajo: sujetar tu gorra.
+
+Si te embisten mientras sujetas tu gorra, quedarás mareada. ¡Ten cuidado!
+
+¡Gana el equipo que consiga más gorras antes de que se acabe el tiempo!
+
+[08:000]
+¡Esta prueba es un juego de rompecabezas!
+
+Cruz: mover las bolas.|A o B: girarlas.|Abajo: bajarlas más rápido.
+
+Junta 3 o más bolas del mismo color, en línea recta o en diagonal, para borrarlas.
+
+¡Procura no borrar las bolas de tu propio equipo!
+
+La partida dura 2 minutos. ¡Gana quien conserve más bolas!
+
+[09:000]
+¡Esta prueba es un juego de rompecabezas!
+
+Cruz: mover las bolas.|A o B: girarlas.|Abajo: bajarlas más rápido.
+
+Junta 3 o más bolas del mismo color, en línea recta o en diagonal, para borrarlas.
+
+¡Al borrar las bolas de tu equipo, golpearás la gran esfera y la dañarás!
+
+¡Haz mucho daño y rompe la esfera lo antes posible!
+
+El truco para hacer más daño es borrar muchas a la vez o hacer combos.
+
+[10:000 end=none]
+Este cartucho pertenece ahora al {EQUIPO}.
+
+¿Quieres cambiar de equipo?|<tab2>Sí<tab8>▶No
+
+[10:003]
+¡Listo! Este cartucho es del {EQUIPO}.
+
+¡Échale muchas ganas y ve por la victoria!
+
+[11:000]
+Por fin llegó la mañana del tan esperado día de los deportes.
+
+Como siempre, Sakura va muy animada a la escuela.♪
+
+[11:003]
+"A algunos el día de los deportes les parece una lata...
+
+...¡pero a mí me encanta!"
+
+[11:004]
+<F8>Poco después de que Sakura llegó a la escuela, comenzó la ceremonia de apertura...
+
+"Ejem... ¡Atención, por favor!"
+
+"Hoy tenemos un clima estupendo, ¡ideal para nuestro día de los deportes!"
+
+"¡Den todos su mejor esfuerzo para lograr buenos resultados!"
+
+[11:005 end=key]
+<F8>Frush, frush...<key>|Frush, frush, frush...
+
+"¿Eh?"
+
+[11:006]
+"¿Qué pasa? ¡Mi mochila se está moviendo!"
+
+<F8><snd04>
+"¡Uuuf! ¡Me estaba asfixiando!"
+
+"¡K-Kero! ¿Me seguiste hasta aquí? ¡No debiste venir!"
+
+"Alguien podría verte..."
+
+"Es que yo también quería ver el día de los deportes..."
+
+<F8>"Ay, ya qué remedio..."
+
+"Me esconderé en estos arbustos y miraré muy calladito."
+
+"¿Sí? ¿Sí? ¿Verdad que puedo, Sakura?"
+
+"¿De verdad te vas a portar bien?"
+
+"¡Claro que sí!"|"¡Perfecto, asunto arreglado!"
+
+"¡Te estaré apoyando! ¡Mucho ánimo, Sakura!"
+
+[12:000]
+"Con esto terminan todas las pruebas."
+
+"¡Qué bien lo hicieron! Valió la pena echarles porras."
+
+"Ya casi anuncian el resultado final. ¡Qué emoción!"
+
+[12:003]
+<F8>¡Ahora anunciaremos los premios individuales!
+
+El primer premio es...
+
+...el "Premio al Más Caídas", para quien más veces se cayó.
+
+<F8><snd03>¡{NOMBRE},|del {EQUIPO}!|¡Muchas felicidades!
+
+[12:004]
+¡Sigue el "Premio a la Velocidad", para quien corrió más rápido!
+
+<F8><snd03>¡{NOMBRE},|del {EQUIPO}!|¡Muchas felicidades!
+
+[12:005]
+Ahora, el "Premio al Gran Esfuerzo", ¡para quien gastó más energía!
+
+<F8><snd03>¡{NOMBRE},|del {EQUIPO}!|¡Gracias por tu esfuerzo!
+
+[12:006]
+Por último, ¡el premio al mejor atleta!
+
+Y el premio al mejor atleta es para...
+
+<F8><snd03>¡{NOMBRE},|del {EQUIPO}!|¡¡Muchas felicidades!!
+
+[12:007]
+¡Gracias a todos por su esfuerzo de hoy!
+
+Con esto termina el gran día de los deportes de la Primaria Tomoeda.
+
+Por favor, vayan directo a casa sin distraerse en el camino.
+
+Esperamos verlos en el próximo día de los deportes.<key>|¡Hasta pronto!
+
+[12:008]
+<F8>¡Y ahora, una gran noticia!
+
+¡Por tu primera victoria, podrás jugar una prueba nueva!
+
+<snd03>¡Ya puedes jugar "Jalar la cuerda"!♪
+
+Si sigues ganando, ¡habrá todavía más pruebas!
+
+[12:009]
+<F8>¡Y ahora, una gran noticia!
+
+¡Por tu segunda victoria, podrás jugar una prueba nueva!
+
+<snd03>¡Ya puedes jugar "Carrera del pan"!♪
+
+Si sigues ganando, ¡habrá todavía más pruebas!
+
+[12:010]
+<F8>¡Y ahora, una gran noticia!
+
+¡Por tu tercera victoria, podrás jugar una prueba nueva!
+
+<snd03>¡Ya puedes jugar "Bolas a la canasta"!♪
+
+Si sigues ganando, ¡habrá todavía más pruebas!
+
+[12:011]
+<F8>¡Y ahora, una gran noticia!
+
+¡Por tu cuarta victoria, podrás jugar una prueba nueva!
+
+<snd03>¡Ya puedes jugar "Salto de potro"!♪
+
+¡Con esto ya tienes todas las pruebas!
+
+¡¡Muchísimas gracias por jugar tanto!!
+
+[12:012]
+<F8>¡Y ahora, una gran noticia!
+
+¡Ya puedes disfrutar de un nuevo extra!
+
+<snd03>¡Se agregó el "Álbum"!♪
+
+¡Este es el último extra! ¡¡Mil gracias por jugar tanto, tanto!!
+
+[12:013 end=key]
+|<tab4>"¿P-pero por qué?"
+
+[12:014 end=key]
+|"Hoy no me salió nada bien..."
+
+[12:015 end=key]
+|<tab5>"¡Ejem, ejem!"
+
+[12:016 end=key]
+|<tab5>"¡Yupiii!"
+
+[13:000]
+"Parece que ya terminaron todas las pruebas de la mañana."
+
+"Dicen que en el descanso del almuerzo habrá una exhibición."
+
+"¡Una exhibición es una demostración donde no se gana ni se pierde!"
+
+"¡Y parece que Sakura va a participar!"
+
+[14:000]
+Vamos a leer tu suerte.
+
+[14:001]
+Aquí termina la lectura.|¡Que tengas un día lleno de energía!♡
+
+[14:002]
+No puedes leer tu suerte dos veces seguidas. ¡Vuelve más tarde!♡
+
+[14:003]
+{SUERTE}
+
+Si pasas el día con una gran sonrisa, seguro llegará la buena suerte.♡
+
+Si te desanimas, tus amigos también se pondrán tristes.
+
+Tu color de la suerte de hoy es el naranja.
+
+[14:004]
+{SUERTE}
+
+Hoy podrías hacerte amiga de alguien con quien casi no has jugado.
+
+Anímate a hablarle: tal vez pase algo bueno.
+
+Tu color de la suerte de hoy es el verde.
+
+[14:005]
+{SUERTE}
+
+Si hoy descansas y duermes una buena siesta, quizá se te ocurra una gran idea.
+
+Tómalo con calma y tendrás un buen día.
+
+[14:006]
+{SUERTE}
+
+Si algo te preocupa, habla con tu papá o tu mamá.
+
+Seguro te darán una respuesta muy útil.
+
+Tu comida de la suerte de hoy es el arroz con curry.
+
+[14:007]
+{SUERTE}
+
+Si hoy limpias tu cuarto, seguro pasará algo bueno.
+
+Hallarás algo que perdiste, y el cuarto limpio te pondrá de buen humor.
+
+Tu objeto de la suerte de hoy es un peluche pequeño.
+
+[14:008]
+{SUERTE}
+
+Si hoy tomas un baño largo y relajante, pasará algo bueno.
+
+¡Pero no te quedes tanto que te marees!
+
+Tu comida de la suerte de hoy son los rollos de col.
+
+[14:009]
+{SUERTE}
+
+Si hoy saludas a todos en voz alta y clara, seguro pasará algo bueno.
+
+Saluda también a tus amigos con mucha energía.
+
+Tu comida de la suerte de hoy es el ramen de miso.
+
+[14:010]
+{SUERTE}
+
+Si hoy estudias, aprenderás todo con facilidad.
+
+Parece que será un día de ideas muy claras.
+
+Tu color de la suerte de hoy es el rosa.
+
+[14:011]
+{SUERTE}
+
+Hoy podría dolerte el estómago por comer demasiado o por tantos dulces.
+
+Si masticas bien y comes despacio, no pasará nada.
+
+Tu objeto de la suerte de hoy es una goma de borrar perfumada.
+
+[14:012]
+{SUERTE}
+
+Parece que hoy nada te va a salir bien.♨
+
+En días así conviene dormirse temprano, pero entonces tendrás pesadillas.♨
+
+Tu color de la suerte de hoy: ninguno.
+
+[14:013]
+{SUERTE}
+
+Hoy te sientes un poco triste. Quedarte en tu cuarto no te ayudará mucho.
+
+En vez de eso, invita a tus amigos y salgan a divertirse a lo grande.
+
+Tu comida de la suerte de hoy es el guiso de kimchi.
+
+[14:014]
+{SUERTE}
+
+¡Hoy estás llena de energía!
+
+Aprovecha para ordenar tu cuarto y terminar de una vez los deberes pesados.
+
+Tu color de la suerte de hoy es el plateado.
+
+[14:015]
+{SUERTE}
+
+Hoy podrías pelearte con un amigo por algo sin importancia.
+
+No pienses solo en tu opinión: escucha también lo que dicen tus amigos.
+
+Tu comida de la suerte de hoy es el udon con tempura.
+
+[14:016]
+{SUERTE}
+
+Hoy es tu oportunidad de resolver lo que te preocupa.
+
+Anímate y pide consejo a un buen amigo.
+
+Tu color de la suerte de hoy es el verde menta.
+
+[14:017]
+{SUERTE}
+
+Hoy, actuar con honestidad te traerá buena suerte.
+
+Si encuentras algo perdido, devuélvelo. ¡Seguro pasará algo bueno!
+
+Tu bebida de la suerte de hoy es el café con leche.
+
+[14:018]
+{SUERTE}
+
+¡Haz un pequeño cambio a tu alrededor y ganarás poder de la suerte!
+
+Si cambias de lugar los muebles de tu cuarto, ¿pasará algo bueno?
+
+Tu lugar de la suerte de hoy es el parque.
+
+[14:019]
+{SUERTE}
+
+Si hoy ayudas a tu papá o a tu mamá, parece que pasará algo bueno.
+
+Tu color de la suerte de hoy es el azul.
+
+[14:020]
+{SUERTE}
+
+Parece que hoy será un día muy ocupado.
+
+Pero si actúas con calma y sin apuros, seguro todo saldrá bien.
+
+Tu lugar de la suerte de hoy es la casa de un amigo.
+
+[14:021]
+{SUERTE}
+
+Hoy es un día perfecto para leer.
+
+Anímate con una novela un poco más larga.
+
+Tal vez descubras algo nuevo.
+
+Tu postre de la suerte es la copa de plátano con chocolate.
+
+[14:022]
+{SUERTE}
+
+¡Hoy tienes una gran oportunidad de acercarte a quien te gusta!
+
+No seas tímida: si das el primer paso, seguro se llevarán muy bien.♡
+
+Tu color de la suerte de hoy es el blanco.
+
+[15:000]
+¡PUM!<key>|¡PUUUM!
+
+En el patio de la Primaria Tomoeda resuenan los fuegos artificiales.
+
+[15:003]
+<F8>"Mmm... Zzz..."<key>|"¿Eh? ¿Qué es ese ruido?"
+
+"Ah, ya... Están lanzando fuegos artificiales en la escuela."
+
+"¡Tengo que desayunar rápido y salir!"
+
+[16:000]
+<snd01>"¡Síííí!"<key>|"¡El equipo rojo sí que es fuerte! ¡Sigamos así!"
+
+[16:003]
+<snd02>"Aaay..."<key>|"No puede ser... Yo creía que ganaría el equipo rojo..."
+
+[16:004]
+<snd01>"¡Yupiii!"<key>|"¡Bien, equipo blanco! ¡Demos todo en la próxima!"
+
+[16:005]
+<snd02>"Aaaay..."<key>|"Qué mal... Nos esforzamos mucho. ¿Por qué perdimos?"
+
+[17:000]
+"¡Vaya, esto es genial! ¡El {EQUIPO} va ganando por mucho!"
+
+"¡Conserven la ventaja y sigan al ataque!"
+
+[17:003]
+"¡Oye! ¡El {EQUIPO} lleva una pequeña ventaja!"
+
+"¡Eso es, eso es! ¡Déjenlos atrás!"
+
+"¡Yo también los apoyaré con todas mis fuerzas!"
+
+[17:004]
+"Mmm... El equipo rojo y el blanco tienen los mismos puntos..."
+
+"Todavía no se sabe quién va a ganar."
+
+[17:005]
+"¡Ay, no! El {EQUIPO} va perdiendo por poco."
+
+"¡Pero todavía los pueden alcanzar!"
+
+"¡No se rindan! ¡En la próxima prueba le dan la vuelta!"
+
+[17:006]
+"¡Esto va mal, {EQUIPO}!"
+
+"¿Pero qué están haciendo? ¡Los dejaron muy, muy atrás!"
+
+"¡No me decepcionen! ¡Échenle más ganas!"
+
+[18:000]
+¡Bienvenidos al gran día de los deportes de la Primaria Tomoeda!
+
+Antes de empezar, elige si tu cartucho será del equipo rojo o del equipo blanco.
+
+[18:003]
+¡Listo! Este cartucho es del {EQUIPO}.
+
+¡Échale muchas ganas y ve por la victoria!
+
+[19:000 end=key]
+¡Solo puedes conectarte una vez al día! ¡Vuelve mañana!♡
+
+[19:003 end=none]
+Vamos a conectarte con otra persona.
+
+Cuando estén listos, que uno presione START.
+
+[19:004 end=key]
+Error de conexión.|Vuelve a intentarlo desde el principio.
+
+[19:005 end=none]
+Conectando...|Espera un momento.
+
+[19:006 end=key]
+Error de conexión.|Vuelve a intentarlo desde el principio.
+
+[19:007 end=key]
+Se canceló la conexión.|Vuelve a intentarlo desde el principio.
+
+[19:008 end=F3]
+Eres del {EQUIPO}.|Elige una prueba.
+
+[19:009 end=F3]
+Eres del {EQUIPO}.
+
+[1A:000 end=none]
+En este cartucho hay una partida guardada sin terminar.
+
+¿Quieres continuarla?|<tab2>Nueva<tab8>▶Continuar
+
+[1B:000 end=none]
+En este cartucho hay datos de partidas ya jugadas.
+
+Si borras todo, quedará como nuevo.
+
+¿Borrar todos los datos?|<tab2>Sí<tab8>▶No

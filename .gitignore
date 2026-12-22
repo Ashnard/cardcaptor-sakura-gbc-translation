@@ -1,0 +1,7 @@
+# El juego no se distribuye
+*.gb
+*.gbc
+*.sav
+
+build/
+__pycache__/

@@ -1,0 +1,16 @@
+# Nombres que el juego inserta en los dialogos ({NOMBRE}), en el orden del juego.
+Sakura
+Tomoyo
+Meiling
+Shaoran
+Chiharu
+Takashi
+Rei
+Rika
+Naoko
+Touya
+Yukito
+Fujitaka
+Sonomi
+Youko
+Guardaespaldas
