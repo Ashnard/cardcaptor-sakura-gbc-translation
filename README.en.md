@@ -25,7 +25,7 @@ This repository **does not contain the game**. You need your own copy of the Jap
 2. Choose `patch/sakura_en.bps` and your original ROM.
 3. Play the result in an emulator or on a Game Boy Color cartridge.
 
-The patched English ROM has CRC32 `00c00611` and SHA-1 `779371e11cf5b703f865b93f539dcd686b99dd91`.
+The patched English ROM has CRC32 `9401ef98` and SHA-1 `0f01ee50dd04c7bf0c574f4849cd01994eb29cbf`.
 
 ## Building from source
 
@@ -45,7 +45,8 @@ The results go to `build/`. The dialogue is in `src/script_en.txt` and the graph
 - The spellings of minor characters (Rei Tachibana, Youko Nakagawa) follow the game or are my own choice,
   as are the event names.
 - The title lettering is original, not the official logo.
-- Tested in an emulator. Real hardware, two-player link and the Game Boy Printer are untested.
+- Tested in an emulator, including continuing a saved game. A full playthrough from start to finish, real
+  hardware, two-player link and the Game Boy Printer are untested.
 
 ## Credits
 

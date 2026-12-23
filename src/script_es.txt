@@ -52,7 +52,7 @@ Y si se planta firme, usa el jalón suave.
 [04:000]
 En esta prueba se corre igual que en los 100 metros.
 
-Al llegar a donde cuelgan los panes, te detendrás sola.
+Al llegar a donde cuelgan los panes, te detendrás automáticamente.
 
 Muévete a los lados para apuntar al pan que se balancea, ¡y salta con arriba!
 
@@ -79,7 +79,7 @@ En esta prueba se usan A, B y abajo en la cruz.
 
 A: atrapar la gorra.|B: embestir.|Abajo: sujetar tu gorra.
 
-Si te embisten mientras sujetas tu gorra, quedarás mareada. ¡Ten cuidado!
+Si te embisten mientras sujetas tu gorra, te marearás. ¡Ten cuidado!
 
 ¡Gana el equipo que consiga más gorras antes de que se acabe el tiempo!
 
@@ -296,7 +296,7 @@ Tu color de la suerte de hoy es el naranja.
 [14:004]
 {SUERTE}
 
-Hoy podrías hacerte amiga de alguien con quien casi no has jugado.
+Hoy podrías hacer amistad con alguien con quien casi no has jugado.
 
 Anímate a hablarle: tal vez pase algo bueno.
 
@@ -384,7 +384,7 @@ Tu comida de la suerte de hoy es el guiso de kimchi.
 [14:014]
 {SUERTE}
 
-¡Hoy estás llena de energía!
+¡Hoy tienes muchísima energía!
 
 Aprovecha para ordenar tu cuarto y terminar de una vez los deberes pesados.
 
@@ -458,7 +458,7 @@ Tu postre de la suerte es la copa de plátano con chocolate.
 
 ¡Hoy tienes una gran oportunidad de acercarte a quien te gusta!
 
-No seas tímida: si das el primer paso, seguro se llevarán muy bien.♡
+No dejes que te gane la timidez: si das el primer paso, seguro se llevarán muy bien.♡
 
 Tu color de la suerte de hoy es el blanco.
 

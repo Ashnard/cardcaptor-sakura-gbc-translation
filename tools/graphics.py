@@ -130,31 +130,6 @@ def compact(text):
 
 
 
-def big(text, k=2):
-    """Square scaling with corner smoothing (2x -> 16 px high)."""
-    g = small(text)
-    for _ in range({2: 1, 4: 2}[k]):
-        h, w = len(g), len(g[0])
-        at = lambda y, x: g[y][x] if 0 <= y < h and 0 <= x < w else 0
-        out = [[0] * (2 * w) for _ in range(2 * h)]
-        for y in range(h):
-            for x in range(w):
-                p, a, b, c, d = at(y, x), at(y - 1, x), at(y, x + 1), at(y, x - 1), at(y + 1, x)
-                q = [p] * 4
-                if c == a != d and a != b:
-                    q[0] = a | p
-                if a == b != c and b != d:
-                    q[1] = b | p
-                if d == c != a and c != b:
-                    q[2] = c | p
-                if b == d != a and d != c:
-                    q[3] = d | p
-                out[2 * y][2 * x:2 * x + 2] = q[:2]
-                out[2 * y + 1][2 * x:2 * x + 2] = q[2:]
-        g = out
-    return trim(g)
-
-
 def trim(g):
     n = max((x + 1 for r in g for x, v in enumerate(r) if v), default=0)
     return [r[:n] for r in g]
@@ -612,7 +587,7 @@ def title_cards(g):
         bg = common(cv.px)
         ink = collections.Counter(v for r in cv.px for v in r if v != bg).most_common(1)[0][0]
         cv.fill(bg)
-        cv.draw(fit(name, 142, big, title), ink, y=4)
+        cv.draw(fit(name, 142, *LABEL), ink, y=7)
         t = cv.tiles()
         for r in range(3):
             for c in range(18):
@@ -829,6 +804,12 @@ def dance(g):
         cv.draw(fit(text, n * 8, title), ink, y=2)
         for i, data in zip(tiles + [i + 16 for i in tiles], cv.tiles()):
             g.write(o + i * 16, data)
+    if LANG == 'es':                                    # the time bar already says TIME in the original
+        o = off(0x16, 0x4BD0) + 0xC0 * 16
+        cv = g.strip(o, 4)
+        cv.fill(common(cv.px), 0, 4, 26, 8)
+        cv.draw(fit('Tiempo', 26, small, kerned), 0, x=0, y=4)
+        g.put_strip(o, cv, 4)
 
 
 def team_lists(g):

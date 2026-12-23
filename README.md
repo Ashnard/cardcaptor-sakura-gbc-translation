@@ -24,8 +24,8 @@ Este repositorio **no contiene el juego**. Necesitas tu propia copia de la ROM j
 | | ROM original | ROM traducida |
 |---|---|---|
 | Tamaño | 2 097 152 bytes | 2 097 152 bytes |
-| CRC32 | `f78f7998` | `ee479d49` |
-| SHA-1 | `1809154979b289750b572a61da1dc93b1b76360f` | `051f6455382122e0a016fec74047d6495b594de5` |
+| CRC32 | `f78f7998` | `e39c979c` |
+| SHA-1 | `1809154979b289750b572a61da1dc93b1b76360f` | `79c71bc536d786ee03b71d87272ded2cd11205c8` |
 
 1. Abre un aplicador de parches BPS, como Flips o Rom Patcher JS.
 2. Elige `patch/sakura_es.bps` y tu ROM original.
@@ -47,8 +47,8 @@ Para la versión en inglés, usa `en` en lugar de `es`.
 - Los nombres siguen el doblaje latinoamericano. Donde no encontré una fuente oficial, la elección es
   propia: «Primaria Tomoeda», los nombres de las pruebas y personajes menores como Rei y Youko.
 - El logotipo es un rótulo propio con el título latinoamericano, no el logotipo oficial.
-- Se probó en emulador. Falta probar en consola real, el modo de dos jugadores con cable y la
-  Game Boy Printer.
+- Se probó en emulador, incluido guardar y continuar. Falta probar una partida completa de principio a fin,
+  la consola real, el modo de dos jugadores con cable y la Game Boy Printer.
 
 ## Créditos
 
