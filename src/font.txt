@@ -455,8 +455,8 @@ Dialogue font. 8 rows per glyph, "#" = ink. Width = widest row + 1.
 .
 .
 .##
-##.
-.##
+#..
+..#
 ##.
 .
 = t
@@ -518,8 +518,8 @@ Dialogue font. 8 rows per glyph, "#" = ink. Width = widest row + 1.
 .
 .
 ###
-.##
-##.
+..#
+#..
 ###
 .
 = á

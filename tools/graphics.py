@@ -67,7 +67,25 @@ def kerned(text):
     return [[int(c == '#') for c in r[:n].ljust(n)] for r in rows]
 
 
-def title(text, gap=1):
+# Narrower cuts of the label face: columns removed from each letter, so that height, weight and shapes stay the same.
+# medium = 1 px counters (letters 5 px wide); slim = also a lighter right-hand stem (4 px wide).
+CUTS = {**dict.fromkeys('abdeghnopquyABCDEFGHKLOPQRSUVY0123456789', (3, 3)), **dict.fromkeys('cr', (3,)), 's': (2,)}
+
+
+def narrow(steps):
+    face = dict(T)
+    for c, cuts in CUTS.items():
+        rows = face[c][1]
+        for x in cuts[:steps]:
+            rows = [r[:x] + r[x + 1:] for r in rows]
+        face[c] = (len(rows[0]) + 1, rows)
+    return face
+
+
+MEDIUM, SLIM = narrow(1), narrow(2)
+
+
+def title(text, gap=1, face=T):
     """13 px label face (row 0 = top of the capitals)."""
     rows = [[] for _ in range(13)]
     base = {'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ñ': 'n'}
@@ -75,11 +93,11 @@ def title(text, gap=1):
         if c == ' ':
             rows = [r + [0] * 4 for r in rows]
             continue
-        g = [[int(x == '#') for x in r] for r in T[base.get(c, {'¡': '!', '¿': '?'}.get(c, c))][1]]
+        g = [[int(x == '#') for x in r] for r in face[base.get(c, {'¡': '!', '¿': '?'}.get(c, c))][1]]
         w = len(g[0])
         if c in base:
             g[0:3] = [[0] * w for _ in range(3)]
-            if c == 'ñ':
+            if c == 'ñ' and w == 6:
                 g[0], g[1] = [0, 1, 1, 0, 1, 0], [1, 0, 1, 1, 0, 0]
             elif w < 4:
                 g[0], g[1] = [0, 1], [1, 0]
@@ -94,18 +112,22 @@ def title(text, gap=1):
 tight = lambda t: title(t, 0)
 
 
-def tall(text, bold=True, gap=0):
-    """16 px high, 2 px strokes: double height, one extra pixel of weight."""
-    rows = [[] for _ in range(8)]
-    for c in text:
-        w, g = F[c]
-        for y in range(8):
-            line = [int(x == '#') for x in g[y].ljust(w)] + [0] * (int(bold) + gap)
-            if bold:
-                line = [line[i] | (line[i - 1] if i else 0) for i in range(len(line))]
-            rows[y] += line
-    out = [r for r in rows for _ in (0, 1)]
-    return trim(out)
+def tuck_j(text):
+    """small() with each j one pixel closer to the letter before it."""
+    a, b = text.split('j')
+    return [x + y for x, y in zip(small(a), small('j' + b))]
+
+
+def compact(text):
+    """small() with a 3 px S and a 2 px r, for names that must fit a 32 px portrait."""
+    saved = F['S'], F['r']
+    F['S'] = (4, ['   ', ' ##', '#  ', ' # ', '  #', '  #', '## ', '   '])
+    F['r'] = (3, ['  ', '  ', '  ', '##', '# ', '# ', '# ', '  '])
+    try:
+        return small(text)
+    finally:
+        F['S'], F['r'] = saved
+
 
 
 def big(text, k=2):
@@ -146,8 +168,9 @@ def fit(text, width, *styles):
     raise SystemExit(f'label too wide for {width}px ({len(g[0])}px): {text}')
 
 
-thin = lambda t: tall(t, bold=False)
-wide = lambda t: tall(t, gap=1)
+medium = lambda t: title(t, face=MEDIUM)
+slim = lambda t: title(t, face=SLIM)
+LABEL = (title, medium, slim)
 
 
 # ---------------------------------------------------------------- tiles
@@ -446,7 +469,7 @@ class Labels:
                     self.sets[hit[0]].t[hit[1]] = data
                     have[hit[0], data] = hit[1]
                 self.m[name][i] = hit[1]
-                self.at[name][i] = self.at[name][i] & 0xF7 | hit[0] << 3 & 8
+                self.at[name][i] = self.at[name][i] & 0x97 | hit[0] << 3 & 8     # and never mirrored
         for name, (b, a, t, w, h) in self.maps.items():
             self.g.write(off(b, a), self.m[name])
             if t:
@@ -490,7 +513,7 @@ def hud(g):
             bg = common(cv.px)
             ink = collections.Counter(v for r in cv.px for v in r[:18] if v != bg).most_common(1)[0][0]
             cv.fill(bg, 0, 0, 19)
-            cv.draw(fit(text, 18, small, kerned), ink, x=1)
+            cv.draw(fit(text, 16, small, tuck_j), ink, x=1)
         return draw
     g.block([0x1B0, 0x1B1, 0x1B2], 3, draw=tag(_('Bco.')))
     g.block([0x1B3, 0x1B4, 0x1B5], 3, draw=tag(_('Rojo')))
@@ -508,7 +531,7 @@ def hud(g):
     for n, name in enumerate(NAMES):                # 1-bit names used by the two ball games
         o = off(5, 0x6ABE) + n * 2
         cv = Canvas(32, 8)
-        cv.draw(fit(name, 32, small, kerned), 1, x=0)
+        cv.draw(fit(name, 31, small, compact), 1, x=0)
         p = off(5, g.rom.orig[o] | g.rom.orig[o + 1] << 8)
         g.write(p, b''.join(t[::2] for t in cv.tiles()))
     for b, a, site in HUD_SETS:
@@ -536,9 +559,9 @@ def draw_banner(cv, text):
     cv.fill(bg)
     pre, _, rest = text.partition('/')
     team, _, post = rest.partition('/')
-    g = fit(pre + team + post, cv.w - 2, title, thin)
-    style = title if g == title(pre + team + post) else thin
-    x, y = (cv.w - len(g[0])) // 2, 2 if style is title else 0
+    g = fit(pre + team + post, cv.w - 2, *LABEL)
+    style = next(f for f in LABEL if f(pre + team + post) == g)
+    x, y = (cv.w - len(g[0])) // 2, 2
     cv.draw(g, ink, x=x, y=y)
     if team:                                            # recolour the columns of the team name
         x0 = x + len(style(pre + '!')[0]) - len(style('!')[0])
@@ -562,11 +585,11 @@ def names(g):
         g.everywhere(d[o:o + 64], b''.join(cv.tiles()))
 
 
-def paint(cv, text, x=1, styles=(small, kerned)):
+def paint(cv, text, x=1, styles=(small, compact)):
     bg = common(cv.px)
     ink = collections.Counter(v for r in cv.px for v in r if v != bg).most_common(1)[0][0]
     cv.fill(bg)
-    cv.draw(fit(text, cv.w - x, *styles), ink, x=x)
+    cv.draw(fit(text, cv.w - 1, *styles), ink, x=x)
 
 
 def relabel_strip(g, o, cols, text):
@@ -596,7 +619,7 @@ def title_cards(g):
                 g.write(base + ((c // 9) * 27 + r * 9 + c % 9) * 16, t[r * 18 + c])
 
 
-def simple_label(L, name, x, y, w, h, text, styles=(title, thin), dy=1, bg=None, ink=None, area=None, align=None,
+def simple_label(L, name, x, y, w, h, text, styles=LABEL, dy=1, bg=None, ink=None, area=None, align=None,
                  height=None):
     """Clear the lettering of a rectangle down to its background and redraw it."""
     cv = L.canvas(name, x, y, w, h)
@@ -645,12 +668,12 @@ def insert_rules(g):
             for _, p, _, _ in uses:
                 ptr_site(9, p)(rom, b, a, nb, na)
         ts = Tileset(g, [(0x80, 'rle', tb, ta, 0, site)])
-        maps = {f'r{i}': (mb, ma, None, 20, 11) for i, (_, _, mb, ma) in enumerate(uses)}
+        maps = {f'r{i}': (mb, ma, ma + 220, 20, 11) for i, (_, _, mb, ma) in enumerate(uses)}
         used = {t for _, mb, ma in [u[1:] for u in uses] for t in g.rom.orig[off(mb, ma):off(mb, ma) + 220]}
         blank = [i for i in range(0x90, 0x100) if not any(ts.t.get(i, b'x')) and i not in used]
-        L = Labels(g, {0: ts, 1: ts}, maps, [(0, i) for i in blank[-24:]])
+        L = Labels(g, {0: ts, 1: ts}, maps, [(1, i) for i in blank[-24:]])
         for i, (ev, *_r) in enumerate(uses):
-            simple_label(L, f'r{i}', 3, 0, 14, 2, EVENTS[ev], (title, thin), dy=2)
+            simple_label(L, f'r{i}', 3, 0, 14, 2, EVENTS[ev], dy=2)
         L.commit()
 
 
@@ -725,12 +748,14 @@ def exhibition(g):
     teams = {'w': ['Sakura Tomoyo Meiling Shaoran Chiharu', 'Takashi Touya Yukito Fujitaka Sonomi'],
              'r': ['Sakura Tomoyo Shaoran Rei Rika', 'Naoko Touya Yukito Youko Guardia']}
     for m, rows in teams.items():
-        simple_label(L, m, 0, 7, 20, 2, _('¡El descanso les hizo'), dy=2)
-        simple_label(L, m, 0, 9, 20, 2, _('recuperar energía!'), dy=1)
+        lines = _('¡El descanso les hizo'), _('recuperar energía!')
+        style = next(f for f in LABEL if max(len(f(t)[0]) for t in lines) <= 150)      # leave a margin
+        simple_label(L, m, 0, 7, 20, 2, lines[0], (style,), dy=2)
+        simple_label(L, m, 0, 9, 20, 2, lines[1], (style,), dy=1)
         for y, names_ in zip((0, 12), rows):
             for k, name in enumerate(names_.split()):
                 cv = L.canvas(m, k * 4, y, 4, 1)
-                paint(cv, _(name), 0)
+                paint(cv, _(name), None)
                 L.set(m, k * 4, y, 4, 1, cv)
     L.commit()
 
@@ -775,7 +800,7 @@ def character_select(g):
         simple_label(L, 'q', 4, y, 4, 2, _('Sí'), dy=2)
         simple_label(L, 'q', 11, y, 5, 2, _('No'), dy=2)
     for i, t in enumerate(STATS):
-        simple_label(L, 'm', 9, 14 + i, 4, 1, t, (small, kerned), dy=0, align=0)
+        simple_label(L, 'm', 9, 14 + i, 4, 1, t, (small, kerned), dy=0, align=1)
     simple_label(L, 'm', 0, 16, 6, 1, _('Energía'), (small,), dy=0, align=8)
     L.commit()
     for n, name in enumerate(NAMES):     # 72x16 names in the status window
@@ -784,7 +809,7 @@ def character_select(g):
         bg = common(cv.px)
         ink = collections.Counter(v for r in cv.px for v in r if v != bg).most_common(1)[0][0]
         cv.fill(bg)
-        cv.draw(fit(_('Guardaespaldas') if n == 14 else name, 71, title, thin), ink, x=1, y=2)
+        cv.draw(fit(_('Guardaespaldas') if n == 14 else name, 71, *LABEL), ink, x=1, y=2)
         g.put_strip(o, cv, 9, 2, 9)
 
 
@@ -815,9 +840,9 @@ def team_lists(g):
     for m, team, right in (('r', _('Equipo rojo'), 'Meiling Chiharu Takashi Fujitaka Sonomi'),
                            ('w', _('Equipo blanco'), 'Rei Rika Naoko Youko Guardaespaldas')):
         simple_label(L, m, 0, 0, 20, 3, team, dy=4, area=(0, 160), height=24)
-        for x, col in ((1, both), (10, right)):
+        for x, w, dx, col in ((1, 8, 0, both), (9, 11, 4, right)):
             for i, name in enumerate(col.split()):
-                simple_label(L, m, x, 4 + 2 * i, 9, 2, _(name), dy=2, align=0)
+                simple_label(L, m, x, 4 + 2 * i, w, 2, _(name), (title, medium), dy=2, align=dx)
         simple_label(L, m, 7, 15, 6, 2, _('Atrás'), dy=2)
     for i, t in enumerate([_('Energía')] + STATS):
         simple_label(L, 'p', 8, 5 + 2 * i, 6, 1, t, (small,), dy=0, align=0)
