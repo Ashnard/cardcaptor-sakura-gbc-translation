@@ -1,0 +1,566 @@
+# English dialogue, translated from the Japanese.
+# [group:index options]  a blank line = wait for a button and turn the page.
+# Text wraps by itself to the box (3 lines). "|" forces a new line.
+# <key> waits for a button, <F1> short pause, <F8> waits for the scene, <sndNN> sound,
+# <tabN> jumps to column N, {EQUIPO} (team) and {NOMBRE} (name) are filled in by the game.
+# end=page (normal) | end=key | end=none | end=F3
+
+[00:000]
+In this event, use left and right on the Control Pad to move.
+
+If you hit the walls or the bumps in the ground, you'll slow down.
+
+Steer carefully so you don't lose speed!
+
+[01:000]
+This event only uses one button!
+
+Press A or B, whichever you like, in a steady rhythm!
+
+The trick is to start slowly, then press faster little by little.
+
+If you lose the rhythm or press too fast, you'll trip. Be careful!
+
+[02:000]
+Run in this event the same way as in the 100m Dash.
+
+To hop onto the balance beam, press up!
+
+On the beam, press A and B in turn.
+
+If you start to wobble, stop pressing and get your balance back.
+
+<F8>To crawl through the tires, hold down while you run!
+
+In the sack race, press A or B in time with your jumps!
+
+[03:000]
+This event uses three moves.
+
+A Button: strong pull|B Button: light pull
+
+Press back on the Control Pad to brace yourself.
+
+When your rivals pull hard, brace yourself.
+
+When they pull lightly, pull hard.
+
+When they brace themselves, pull lightly.
+
+Whoever pulls in more of the rope wins!
+
+[04:000]
+Run in this event the same way as in the 100m Dash.
+
+You'll stop automatically when you reach the hanging bread.
+
+Line up with the swinging bread using left and right, then jump with up!
+
+If you're not lined up, you'll knock the bread down.
+
+Eat as much bread as you can and head for the goal!
+
+[05:000]
+In this event, press A and B to match the marks that appear on the screen!
+
+The marks get faster and faster, so do your best to keep up!
+
+If your timing is off or you press the wrong button, you'll fall down.
+
+[06:000]
+Run in this event the same way as in the 100m Dash.
+
+When you get close to the next runner, the baton pass begins.
+
+Move left and right...<key>|and press A to hand over the baton!
+
+[07:000]
+This event uses A, B, and down on the Control Pad.
+
+A: grab a cap|B: charge|Down: hold on to your cap
+
+If you're charged while holding your cap, you'll get dizzy. Be careful!
+
+The team that grabs the most caps before time runs out wins!
+
+[08:000]
+This event is a puzzle game!
+
+Left/Right: move the balls|A or B: rotate them|Down: drop them faster
+
+Line up 3 or more balls of the same color in any direction to clear them.
+
+Try not to clear your own team's balls!
+
+After 2 minutes, the team with the most balls left wins!
+
+[09:000]
+This event is a puzzle game!
+
+Left/Right: move the balls|A or B: rotate them|Down: drop them faster
+
+Line up 3 or more balls of the same color in any direction to clear them.
+
+When you clear your own team's balls, they hit the big ball and damage it!
+
+Deal lots of damage and break the big ball open fast!
+
+For big damage, clear lots of balls at once or set off chains!
+
+[10:000 end=none]
+This Game Pak is currently on the {EQUIPO}.
+
+Switch teams?|<tab2>Yes<tab8>▶No
+
+[10:003]
+This Game Pak is now on the {EQUIPO}!
+
+Now do your best and aim for the championship!
+
+[11:000]
+It's finally the morning of the long-awaited Sports Day.
+
+Sakura heads off to school, cheerful as ever.♪
+
+[11:003]
+"Some kids say Sports Day is a pain and they hate it...
+
+...but I love it!"
+
+[11:004]
+<F8>Soon after Sakura gets to school, the opening ceremony begins...
+
+"Ahem! Attention, please!"
+
+"We've been blessed with beautiful weather today. It's perfect for Sports Day!"
+
+"Everyone, give it your all and aim for great results!"
+
+[11:005 end=key]
+<F8>Rustle, rustle...<key>|Rustle, rustle...
+
+"Hoe?!"
+
+[11:006]
+"What's going on? My backpack is moving!"
+
+<F8><snd04>
+"Pwaaah! I couldn't breathe in there!"
+
+"K-Kero-chan!! You followed me here? You can't do that!"
+
+"Somebody's going to see you..."
+
+"But I wanted to see Sports Day, too!"
+
+<F8>"Oh, what am I going to do with you..."
+
+"I'll hide in these bushes here and watch real quiet-like."
+
+"C'mon, c'mon! That's okay, ain't it, Sakura?"
+
+"Can you really behave yourself?"
+
+"'Course I can!"|"All right! Then it's settled!"
+
+"I'll be cheerin' for ya! Give it your best, Sakura!"
+
+[12:000]
+"That's it! All the events are over."
+
+"Everybody did great! It was worth all that cheerin'."
+
+"Now for the final results! Ooh, I'm so excited!"
+
+[12:003]
+<F8>And now, we will announce the individual awards!
+
+The first award is...
+
+...the "Most Tumbles Award", for the athlete who fell down the most.
+
+<F8><snd03>{NOMBRE}|of the {EQUIPO}!|Congratulations!
+
+[12:004]
+Next is the "High Speed Award", for the athlete who ran the fastest!
+
+<F8><snd03>{NOMBRE}|of the {EQUIPO}!|Congratulations!
+
+[12:005]
+Next is the "Good Work Award", for the athlete who used up the most stamina!
+
+<F8><snd03>{NOMBRE}|of the {EQUIPO}!|Thanks for your hard work!
+
+[12:006]
+Finally, the award for best individual athlete!
+
+And the best athlete of the day is...
+
+<F8><snd03>{NOMBRE}|of the {EQUIPO}!|Congratulations!!
+
+[12:007]
+Thank you all for your hard work today!
+
+This concludes the Tomoeda Elementary School Grand Sports Day.
+
+Everyone, please go straight home without any detours.
+
+We look forward to seeing you at the next Sports Day.<key>|Goodbye!
+
+[12:008]
+<F8>And now, some great news!
+
+As a reward for your first championship, you can play a new event!
+
+<snd03>You can now play "Tug-of-War"!♪
+
+Win more championships and you'll get even more events!
+
+[12:009]
+<F8>And now, some great news!
+
+As a reward for your second championship, you can play a new event!
+
+<snd03>You can now play the "Bread-Eating Race"!♪
+
+Win more championships and you'll get even more events!
+
+[12:010]
+<F8>And now, some great news!
+
+As a reward for your third championship, you can play a new event!
+
+<snd03>You can now play "Ball Toss"!♪
+
+Win more championships and you'll get even more events!
+
+[12:011]
+<F8>And now, some great news!
+
+For winning your fourth championship, you can play a new event!
+
+<snd03>You can now play "Vaulting"!♪
+
+You've now unlocked every event!
+
+Thank you for playing so very, very much!!
+
+[12:012]
+<F8>And now, some great news!
+
+You can enjoy a new extra!
+
+<snd03>The "Album" is now available!♪
+
+This is the last extra! Thank you for playing so, so much!!
+
+[12:013 end=key]
+|<tab4>"Wh-why?!"
+
+[12:014 end=key]
+|"Nothing went right today..."
+
+[12:015 end=key]
+|<tab5>"Ahem!"
+
+[12:016 end=key]
+|<tab5>"Yaaay!"
+
+[13:000]
+"Looks like all the mornin' events are done."
+
+"I hear there's gonna be an exhibition durin' the lunch break."
+
+"An exhibition's a show where nobody wins or loses!"
+
+"And it looks like Sakura's gonna be in it!"
+
+[14:000]
+Let's begin your fortune.
+
+[14:001]
+That's the end of your fortune.|Have a cheerful day!♡
+
+[14:002]
+You can't have your fortune told twice in a row. Try again later!♡
+
+[14:003]
+{SUERTE}
+
+Spend the day with a bright smile and good luck is sure to come your way.♡
+
+If you mope around, you and your friends will all end up feeling gloomy.
+
+Today's lucky color is orange.
+
+[14:004]
+{SUERTE}
+
+You may become friends with someone you haven't played with much before.
+
+Be brave and talk to them. Something good might happen.
+
+Today's lucky color is green.
+
+[14:005]
+{SUERTE}
+
+Do nothing at all today. After a nice long nap, you may get a great idea.
+
+Take it easy and don't rush, and it should be a good day.
+
+[14:006]
+{SUERTE}
+
+If something is troubling you, try talking to your father or mother.
+
+They're sure to give you an answer you can count on.
+
+Today's lucky food is curry rice.
+
+[14:007]
+{SUERTE}
+
+If you do some cleaning today, something good is sure to happen.
+
+You'll find something you lost, and a tidy room will lift your mood.
+
+Today's lucky item is a small stuffed animal.
+
+[14:008]
+{SUERTE}
+
+Take a nice, long bath today and something good will happen.
+
+Just be careful not to stay in so long that you get dizzy!
+
+Today's lucky food is stuffed cabbage rolls.
+
+[14:009]
+{SUERTE}
+
+Greet people in a big, clear voice today and something good will happen.
+
+Try giving your friends a cheerful hello, too.
+
+Today's lucky food is miso ramen.
+
+[14:010]
+{SUERTE}
+
+If you study today, you'll memorize everything with ease.
+
+It looks like your mind will be sharp all day.
+
+Today's lucky color is pink.
+
+[14:011]
+{SUERTE}
+
+You might get a tummy ache today from eating too much food or too many sweets.
+
+Chew well and eat slowly, and you'll be fine.
+
+Today's lucky item is a nice-smelling eraser.
+
+[14:012]
+{SUERTE}
+
+It looks like nothing you do will go right today.♨
+
+It's best to go to bed early on days like this, but then you'll have a nightmare.♨
+
+Today's lucky color: none.
+
+[14:013]
+{SUERTE}
+
+You feel a little blue today. Staying in your room may not do you much good.
+
+On a day like this, invite your friends out and play to your heart's content.
+
+Today's lucky food is kimchi hot pot.
+
+[14:014]
+{SUERTE}
+
+You're full of energy today!
+
+Tidy your room and get all those tiresome chores done in one go.
+
+Today's lucky color is silver.
+
+[14:015]
+{SUERTE}
+
+You might get into a fight with a friend over something small.
+
+Don't just push your own opinion. Listen to what your friends say, too.
+
+Today's lucky food is tempura udon.
+
+[14:016]
+{SUERTE}
+
+Today is your chance to solve something that's been bothering you.
+
+Be brave and ask a close friend for advice.
+
+Today's lucky color is peppermint green.
+
+[14:017]
+{SUERTE}
+
+Honest actions will bring you good luck today.
+
+If you find something someone lost, turn it in. Something good is sure to happen.
+
+Today's lucky drink is café au lait.
+
+[14:018]
+{SUERTE}
+
+Make a small change around you today and get lucky power!
+
+If you rearrange your room, maybe something good will happen?
+
+Today's lucky spot is the park.
+
+[14:019]
+{SUERTE}
+
+Help out your father or mother and something good may happen.
+
+Today's lucky color is blue.
+
+[14:020]
+{SUERTE}
+
+It looks like today will be busy with all sorts of things.
+
+But if you stay calm and don't panic, things are sure to turn out well.
+
+Today's lucky spot is a friend's house.
+
+[14:021]
+{SUERTE}
+
+Today is a perfect day for reading.
+
+Try your best to read something a little longer, like a novel.
+
+You might discover something new.
+
+Today's lucky food is a chocolate banana parfait.
+
+[14:022]
+{SUERTE}
+
+Today is your big chance to get closer to that special someone!
+
+Don't be shy. If you make the first move, you're sure to become good friends.♡
+
+Today's lucky color is white.
+
+[15:000]
+Boooom!<key>|Ba-boooom!
+
+Fireworks are booming over the schoolyard of Tomoeda Elementary School.
+
+[15:003]
+<F8>"Mmm... Zzz..."<key>|"Huh? What's that sound?"
+
+"Oh, right... They're setting off fireworks at school."
+
+"I have to hurry and eat breakfast so I can go!"
+
+[16:000]
+<snd01>"We did it!!"<key>|"The Red Team really is strong! Let's keep it up!"
+
+[16:003]
+<snd02>"Hanyaaa~"<key>|"No way... I really believed the Red Team would win..."
+
+[16:004]
+<snd01>"Yaaay!"<key>|"Go, White Team!! Let's do our best next time, too!"
+
+[16:005]
+<snd02>"Hoeeee..."<key>|"Aww... We're trying so hard. Why did we lose?"
+
+[17:000]
+"Whoa! Now that's somethin'! The {EQUIPO}'s way out in front!"
+
+"Hang on to that lead and keep on attackin'!"
+
+[17:003]
+"Hey! The {EQUIPO}'s got a little lead!"
+
+"That's it, that's it! Leave 'em in the dust!"
+
+"I'm cheerin' for ya with everything I've got, too!"
+
+[17:004]
+"Hmmm... The Red Team and the White Team have the same score..."
+
+"There's still no tellin' who's gonna win this."
+
+[17:005]
+"Aw, what's this? The {EQUIPO}'s a little behind."
+
+"But ya can still catch up!"
+
+"Don't give up! Turn it around in the next event!"
+
+[17:006]
+"This is bad, {EQUIPO}!"
+
+"What're ya doin'?! They've left ya way, way behind!"
+
+"Don't let me down! Show me some more guts!"
+
+[18:000]
+Welcome to the Tomoeda Elementary School Grand Sports Day!
+
+Before you start, decide if your Game Pak is on the Red Team or the White Team.
+
+[18:003]
+This Game Pak is now on the {EQUIPO}!
+
+Now do your best and aim for the championship!
+
+[19:000 end=key]
+You can only link once a day! See you tomorrow!♡
+
+[19:003 end=none]
+Now linking with a friend.
+
+When you're both ready, one of you press START.
+
+[19:004 end=key]
+Link error.|Please start over from the beginning.
+
+[19:005 end=none]
+Linking...|Please wait a moment.
+
+[19:006 end=key]
+Link error.|Please start over from the beginning.
+
+[19:007 end=key]
+The link was canceled.|Please start over from the beginning.
+
+[19:008 end=F3]
+You're on the {EQUIPO}.|Please choose an event.
+
+[19:009 end=F3]
+You're on the {EQUIPO}.
+
+[1A:000 end=none]
+This Game Pak has a saved game in progress.
+
+Do you want to continue?|<tab2>New<tab8>▶Continue
+
+[1B:000 end=none]
+This Game Pak has save data from games you've played.
+
+Clearing everything returns it to its original state.
+
+Clear all data?|<tab2>Yes<tab8>▶No

@@ -1,17 +1,21 @@
 # Sakura Card Captors: Gran día de los deportes (Game Boy Color)
 
+**Español** · [English](README.en.md)
+
 Parche no oficial que traduce del japonés al español latinoamericano el juego de Game Boy Color
 *Cardcaptor Sakura: Tomoeda Shōgakkō Daiundōkai* (MTO, 2000).
 
 Incluye los diálogos, los menús, los rótulos dibujados como gráficos, las reglas de las pruebas,
 los perfiles, el álbum y el editor de postales, que ahora escribe con alfabeto español.
 
+También hay un parche en inglés; sus detalles están en [README.en.md](README.en.md).
+
 ## Capturas
 
-| ![Pantalla de título del equipo blanco](docs/capturas/titulo_blanco.png) | ![Pantalla de título del equipo rojo](docs/capturas/titulo_rojo.png) | ![Menú principal](docs/capturas/menu.png) |
+| ![Pantalla de título del equipo blanco](docs/capturas/es/titulo_blanco.png) | ![Pantalla de título del equipo rojo](docs/capturas/es/titulo_rojo.png) | ![Menú principal](docs/capturas/es/menu.png) |
 |:-:|:-:|:-:|
-| ![Escena de la historia](docs/capturas/historia.png) | ![Lista de pruebas](docs/capturas/pruebas.png) | ![Reglas de una prueba](docs/capturas/reglas.png) |
-| ![Carrera de 100 metros](docs/capturas/carrera.png) | ![Editor de postales con alfabeto español](docs/capturas/postales.png) | ![Ceremonia de premios](docs/capturas/premio.png) |
+| ![Escena de la historia](docs/capturas/es/historia.png) | ![Lista de pruebas](docs/capturas/es/pruebas.png) | ![Reglas de una prueba](docs/capturas/es/reglas.png) |
+| ![Carrera de 100 metros](docs/capturas/es/carrera.png) | ![Editor de postales con alfabeto español](docs/capturas/es/postales.png) | ![Ceremonia de premios](docs/capturas/es/premio.png) |
 
 ## Cómo aplicar el parche
 
@@ -32,10 +36,11 @@ Este repositorio **no contiene el juego**. Necesitas tu propia copia de la ROM j
 Con Python 3 (sin dependencias), guarda la ROM original como `rom.gbc` en esta carpeta y ejecuta:
 
 ```
-python -X utf8 tools/build.py
+python -X utf8 tools/build.py es
 ```
 
 Los resultados quedan en `build/`. Los textos están en `src/script_es.txt` y las letras en `src/font*.txt`.
+Para la versión en inglés, usa `en` en lugar de `es`.
 
 ## Notas de la traducción
 

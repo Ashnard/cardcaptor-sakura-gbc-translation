@@ -1,6 +1,6 @@
-"""Builds the Spanish ROM and the BPS patch from your own copy of the original ROM.
+"""Builds a translated ROM and its BPS patch from your own copy of the original ROM.
 
-    python tools/build.py [rom.gbc]
+    python tools/build.py es|en [rom.gbc]
 """
 import hashlib
 import os
@@ -19,7 +19,10 @@ FONT_BANK, SCRIPT_BANK = 0x60, 0x61
 MAXW, MAXLINES = 126, 3
 RAM = dict(PX=0xCA00, WID=0xCA01, ROW=0xCA02, PART=0xCA08, SLOTS=0xCA10, SLOTEND=0x30, SLOTLO=0x10, SLOTHI=0xCA)
 LINEBUF, LINEMAX, NAME1, NAME2 = 0xCA40, 96, 0xCAA0, 0xCAC0
-TEAMS = ['equipo rojo', 'equipo blanco']
+LANG = sys.argv[1] if len(sys.argv) > 1 else ''
+if LANG not in ('es', 'en'):
+    raise SystemExit(__doc__)
+TEAMS = {'es': ['equipo rojo', 'equipo blanco'], 'en': ['Red Team', 'White Team']}[LANG]
 
 
 def off(bank, addr):
@@ -56,14 +59,16 @@ def enc(text):
 
 
 # ---------------------------------------------------------------- script
-SUERTE = 'Veamos cómo será tu suerte de hoy...\n\n' + \
-         '<nokey>' + '• <F1>' * 16 + '\n\n¡Ya salió el resultado!'
+# shared start of every fortune message
+FORTUNE = '{}\n\n<nokey>' + '• <F1>' * 16 + '\n\n{}'
+FORTUNE = FORTUNE.format(*{'es': ('Veamos cómo será tu suerte de hoy...', '¡Ya salió el resultado!'),
+                           'en': ("Let's see what your fortune is for today...", 'The results are in!')}[LANG])
 TOKEN = re.compile(r'<(\w+)>|\{(\w+)\}|(\|)|( )|([^<{| ]+)')
 
 
 def load_script():
     msgs, key = {}, None
-    for line in open(os.path.join(SRC, 'script_es.txt'), encoding='utf-8'):
+    for line in open(os.path.join(SRC, f'script_{LANG}.txt'), encoding='utf-8'):
         line = line.rstrip('\n')
         m = re.match(r'\[(\w\w):(\d+)(?: end=(\w+))?\]$', line)
         if m:
@@ -72,7 +77,7 @@ def load_script():
             msgs[key] = [m[3] or 'page', []]
         elif key and not line.startswith('#'):
             msgs[key][1].append(line)
-    return {k: (e, '\n'.join(t).strip('\n').replace('{SUERTE}', SUERTE)) for k, (e, t) in msgs.items()}
+    return {k: (e, '\n'.join(t).strip('\n').replace('{SUERTE}', FORTUNE)) for k, (e, t) in msgs.items()}
 
 
 def layout(page, where):
@@ -218,7 +223,7 @@ def insert_engine(rom):
     rom.put(9, 0x5889, w(ptr[16] if first_white else ptr[15]) + w(ptr[15] if first_white else ptr[16]), '7f588458')
 
 
-NAMES = [l.strip() for l in open(os.path.join(SRC, 'names_es.txt'), encoding='utf-8') if l.strip() and l[0] != '#']
+NAMES = [l.strip() for l in open(os.path.join(SRC, f'names_{LANG}.txt'), encoding='utf-8') if l.strip() and l[0] != '#']
 
 
 def bps(src, dst):
@@ -251,7 +256,7 @@ def bps(src, dst):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'rom.gbc')
+    path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'rom.gbc')
     data = open(path, 'rb').read()
     if hashlib.sha1(data).hexdigest() != SHA1:
         raise SystemExit('This is not the expected original ROM (SHA-1 ' + SHA1 + ').')
@@ -260,14 +265,14 @@ def main():
     n, size = insert_script(rom)
     if os.path.exists(os.path.join(HERE, 'graphics.py')):
         import graphics
-        graphics.insert(rom)
+        graphics.insert(rom, LANG)
     d = rom.d
     d[0x14E:0x150] = b'\0\0'
     d[0x14E:0x150] = (sum(d) & 0xFFFF).to_bytes(2, 'big')
     os.makedirs(os.path.join(ROOT, 'build'), exist_ok=True)
-    open(os.path.join(ROOT, 'build', 'sakura_es.gbc'), 'wb').write(d)
-    open(os.path.join(ROOT, 'build', 'sakura_es.bps'), 'wb').write(bps(data, bytes(d)))
-    print(f'{n} messages, {size} bytes of script, {len(rom.log)} bytes written')
+    open(os.path.join(ROOT, 'build', f'sakura_{LANG}.gbc'), 'wb').write(d)
+    open(os.path.join(ROOT, 'build', f'sakura_{LANG}.bps'), 'wb').write(bps(data, bytes(d)))
+    print(f'{LANG}: {n} messages, {size} bytes of script, {len(rom.log)} bytes written')
 
 
 if __name__ == '__main__':

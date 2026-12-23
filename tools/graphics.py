@@ -1,6 +1,6 @@
 """Redraws the lettering that the game stores as tiles.
 
-Every label is drawn from src/font.txt at build time; nothing from the original
+Every label is drawn from src/font*.txt at build time; nothing from the original
 artwork is stored here. Each function reads the original tiles, replaces only the
 lettering, and writes the result back (re-packing and moving tilesets if needed).
 """
@@ -18,6 +18,14 @@ EVENTS = ['Rueda la bola', '100 metros', 'Carrera de obstáculos', 'Jalar la cue
           'Danza de bastón', 'Salto de potro']
 NAMES = ['Sakura', 'Tomoyo', 'Meiling', 'Shaoran', 'Chiharu', 'Takashi', 'Rei', 'Rika', 'Naoko', 'Touya',
          'Yukito', 'Fujitaka', 'Sonomi', 'Youko', 'Guardia']
+
+
+LANG, LABELS = 'es', {}
+
+
+def _(text):
+    """Label in the language being built. Spanish is the key; src/labels_XX.txt has the others."""
+    return text if LANG == 'es' else LABELS[text]
 
 
 def off(bank, addr):
@@ -459,20 +467,20 @@ HUD_SETS = [(0x18, 0x56BA, ptr_site(0x0A, 0x4CE4)), (0x40, 0x4B73, ptr_site(0x0E
 
 
 def hud(g):
-    for b, a, _ in HUD_SETS:
+    for b, a, site in HUD_SETS:
         buf = bytes(unrle(g.rom.orig, off(b, a))[0])
         g.packed[b, a] = (buf, bytearray(buf))
     b12, b32, b34 = off(0x12, 0x4000), off(0x32, 0x5A14), off(0x34, 0x5604)
-    for o, text in ((b12 + 0x1000, '¡Marcas!'), (b12 + 0x1080, 'Listos...'), (b12 + 0x1200, '¡Fuera!'),
-                    (b12 + 0x1280, '¡Meta!'), (b12 + 0x1400, '¡Gana /Rojo/!'), (b12 + 0x1480, '¡Gana /Blanco/!'),
-                    (b12 + 0x1E00, '¡Salida falsa!'), (b12 + 0x1E80, '¡Tiempo!'), (b32 + 0x1480, '¡Alto!'),
-                    (b32 + 0x1200, '¡Empate!'), (b32 + 0x1280, '¡Pausa!')):
+    for o, text in ((b12 + 0x1000, _('¡Marcas!')), (b12 + 0x1080, _('Listos...')), (b12 + 0x1200, _('¡Fuera!')),
+                    (b12 + 0x1280, _('¡Meta!')), (b12 + 0x1400, _('¡Gana /Rojo/!')), (b12 + 0x1480, _('¡Gana /Blanco/!')),
+                    (b12 + 0x1E00, _('¡Salida falsa!')), (b12 + 0x1E80, _('¡Tiempo!')), (b32 + 0x1480, _('¡Alto!')),
+                    (b32 + 0x1200, _('¡Empate!')), (b32 + 0x1280, _('¡Pausa!'))):
         banner(g, o, text)
 
     def pause(cv):
         keep = [cv.px[0][:], cv.px[15][:]]
         cv.fill(common(cv.px))
-        cv.draw(title('¡Pausa!'), 0 if cv.px[8][0] == 3 else 3, y=2)
+        cv.draw(title(_('¡Pausa!')), 0 if cv.px[8][0] == 3 else 3, y=2)
         cv.px[0], cv.px[15] = keep
     g.block([0x16C, 0x16D, 0x16E, 0x16F, 0x19E, 0x19F, 0x17C, 0x17D, 0x17E, 0x17F, 0x1AE, 0x1AF], 6, draw=pause)
 
@@ -483,13 +491,13 @@ def hud(g):
             cv.fill(bg, 0, 0, 19)
             cv.draw(fit(text, 18, small, kerned), ink, x=1)
         return draw
-    g.block([0x1B0, 0x1B1, 0x1B2], 3, draw=tag('Bco.'))
-    g.block([0x1B3, 0x1B4, 0x1B5], 3, draw=tag('Rojo'))
+    g.block([0x1B0, 0x1B1, 0x1B2], 3, draw=tag(_('Bco.')))
+    g.block([0x1B3, 0x1B4, 0x1B5], 3, draw=tag(_('Rojo')))
     def ball(cv):                                   # "tama HP" -> Bola
         keep = [cv.px[0][:], cv.px[15][:], [r[0] for r in cv.px]]
         bg = common(cv.px)
         cv.fill(bg)
-        cv.draw(title('Bola'), 0 if bg == 3 else 3, x=4, y=2)
+        cv.draw(title(_('Bola')), 0 if bg == 3 else 3, x=4, y=2)
         cv.px[0], cv.px[15] = keep[:2]
         for r, v in zip(cv.px, keep[2]):
             r[0] = v
@@ -549,7 +557,7 @@ def names(g):
     d = g.rom.orig                       # default name inside the score bars
     for o in (0x12 * 0x4000 + 0x1B60, 0x12 * 0x4000 + 0x1BB0):
         cv = g.strip(o, 4, 1)
-        paint(cv, 'Sakura', 0)
+        paint(cv, _('Sakura'), 0)
         g.everywhere(d[o:o + 64], b''.join(cv.tiles()))
 
 
@@ -651,23 +659,23 @@ def menus(g):
     ts0 = Tileset(g, [(0x80, 'rle', 0x49, 0x6D50, 0, code_site(0x0B, 0x6918, 0x6928))])
     ts1 = Tileset(g, [(0x80, 'rle', 0x49, 0x74EE, 0, code_site(0x0B, 0x6938, 0x694A))])
     L = Labels(g, {0: ts0, 1: ts1}, {'m': (0x49, 0x6760, A(0x6760), 20, 18), 'x': (0x49, 0x6A30, A(0x6A30), 20, 18)})
-    simple_label(L, 'm', 0, 0, 20, 3, '¿Cómo quieres jugar?', dy=5)
-    for y, t in ((4, 'Un jugador'), (7, 'Dos jugadores'), (10, 'Práctica'), (13, 'Extras')):
+    simple_label(L, 'm', 0, 0, 20, 3, _('¿Cómo quieres jugar?'), dy=5)
+    for y, t in ((4, _('Un jugador')), (7, _('Dos jugadores')), (10, _('Práctica')), (13, _('Extras'))):
         simple_label(L, 'm', 3, y, 14, 2, t, dy=2, align=1)
-    simple_label(L, 'x', 0, 0, 20, 3, '¿Qué extra eliges?', dy=5)
-    for y, t in ((4, 'Fortuna'), (7, 'Postales'), (10, 'Rojo o blanco')):
+    simple_label(L, 'x', 0, 0, 20, 3, _('¿Qué extra eliges?'), dy=5)
+    for y, t in ((4, _('Fortuna')), (7, _('Postales')), (10, _('Rojo o blanco'))):
         simple_label(L, 'x', 3, y, 14, 2, t, dy=2, align=1, ink=3)
     L.commit()
     # team screens
     ts = Tileset(g, [(0x80, 'raw', 0x1F, 0x6858, 256, None)])
     L = Labels(g, {0: ts, 1: ts}, {'a': (0x1F, 0x6588, None, 20, 18), 'b': (0x1E, 0x4000, None, 20, 18)})
-    simple_label(L, 'a', 0, 0, 20, 3, '¿Ver a los equipos?', dy=4)
-    simple_label(L, 'b', 0, 0, 20, 3, '¿En qué equipo juegas?', dy=4)
-    for y, t in ((4, 'Ver al rojo'), (8, 'Ver al blanco'), (12, 'Continuar')):
+    simple_label(L, 'a', 0, 0, 20, 3, _('¿Ver a los equipos?'), dy=4)
+    simple_label(L, 'b', 0, 0, 20, 3, _('¿En qué equipo juegas?'), dy=4)
+    for y, t in ((4, _('Ver al rojo')), (8, _('Ver al blanco')), (12, _('Continuar'))):
         simple_label(L, 'a', 5, y, 10, 3, t, dy=5)
-    simple_label(L, 'b', 1, 5, 8, 4, 'Rojo', dy=9)
-    simple_label(L, 'b', 11, 5, 8, 4, 'Blanco', dy=9)
-    simple_label(L, 'b', 7, 11, 6, 3, 'Atrás', dy=5)
+    simple_label(L, 'b', 1, 5, 8, 4, _('Rojo'), dy=9)
+    simple_label(L, 'b', 11, 5, 8, 4, _('Blanco'), dy=9)
+    simple_label(L, 'b', 7, 11, 6, 3, _('Atrás'), dy=5)
     L.commit()
 
 
@@ -694,8 +702,8 @@ def event_list(g):
     maps = {n: slot(n) for n in range(15)}
     maps['h'] = (0x1F, 0x4000, 0x4050, 20, 4)
     L = Labels(g, {0: ts0, 1: ts1}, maps, [(1, i) for i in range(32, 128)])
-    simple_label(L, 'h', 1, 0, 18, 3, '¡Elige una prueba!', dy=5, area=(4, 136), height=21)
-    for n, name in enumerate(EVENTS + ['Atrás']):
+    simple_label(L, 'h', 1, 0, 18, 3, _('¡Elige una prueba!'), dy=5, area=(4, 136), height=21)
+    for n, name in enumerate(EVENTS + [_('Atrás')]):
         simple_label(L, n, 1, 0, 18, 2, name, dy=2)
     L.commit()
 
@@ -703,8 +711,8 @@ def event_list(g):
 def score(g):
     ts = Tileset(g, [(0x80, 'rle', 0x1F, 0x5914, 0, code_site(0x0B, 0x52F0, 0x5300))])
     L = Labels(g, {0: ts, 1: ts}, {'w': (0x1F, 0x5734, None, 10, 12), 'r': (0x1F, 0x5824, None, 10, 12)})
-    simple_label(L, 'w', 1, 0, 8, 3, 'Blanco', dy=6)
-    simple_label(L, 'r', 1, 0, 8, 3, 'Rojo', dy=6)
+    simple_label(L, 'w', 1, 0, 8, 3, _('Blanco'), dy=6)
+    simple_label(L, 'r', 1, 0, 8, 3, _('Rojo'), dy=6)
     L.commit()
 
 
@@ -716,12 +724,12 @@ def exhibition(g):
     teams = {'w': ['Sakura Tomoyo Meiling Shaoran Chiharu', 'Takashi Touya Yukito Fujitaka Sonomi'],
              'r': ['Sakura Tomoyo Shaoran Rei Rika', 'Naoko Touya Yukito Youko Guardia']}
     for m, rows in teams.items():
-        simple_label(L, m, 0, 7, 20, 2, '¡El descanso les hizo', dy=2)
-        simple_label(L, m, 0, 9, 20, 2, 'recuperar energía!', dy=1)
+        simple_label(L, m, 0, 7, 20, 2, _('¡El descanso les hizo'), dy=2)
+        simple_label(L, m, 0, 9, 20, 2, _('recuperar energía!'), dy=1)
         for y, names_ in zip((0, 12), rows):
             for k, name in enumerate(names_.split()):
                 cv = L.canvas(m, k * 4, y, 4, 1)
-                paint(cv, name, 0)
+                paint(cv, _(name), 0)
                 L.set(m, k * 4, y, 4, 1, cv)
     L.commit()
 
@@ -729,13 +737,13 @@ def exhibition(g):
 def victory(g):
     ts = Tileset(g, [(0x80, 'rle', 0x40, 0x6183, 0, code_site(0x0B, 0x70E5, 0x70F1))])
     L = Labels(g, {0: ts, 1: ts}, {'r': (0x42, 0x6E2A, None, 20, 32), 'w': (0x42, 0x732A, None, 20, 32)})
-    for m, team in (('r', 'Rojo!'), ('w', 'Blanco!')):
+    for m, team in (('r', _('¡Gana|Rojo!')), ('w', _('¡Gana|Blanco!'))):
         cv = L.canvas(m, 4, 0, 12, 13)
         bg = cv.px[0][0]
         n = collections.Counter(v for r in cv.px for v in r if v != bg).most_common(2)
         ink, edge = max(n)[0], min(n)[0]
         cv.fill(bg)
-        for y, t in ((12, '¡Gana'), (62, team)):
+        for y, t in zip((12, 62), team.split('|')):
             cv.draw(fit(t, 94, double), ink, y=y, outline=edge)
         L.set(m, 4, 0, 12, 13, cv)
     L.commit()
@@ -747,9 +755,9 @@ YES_INK = 3
 def practice_again(g):
     ts = Tileset(g, [(0x00, 'rle', 0x40, 0x5C1F, 0, code_site(0x0B, 0x73EE, 0x73FA))])
     L = Labels(g, {0: ts, 1: ts}, {'m': (0x40, 0x594F, None, 20, 18)})
-    simple_label(L, 'm', 0, 4, 20, 2, '¿Seguir practicando?', dy=2)
-    simple_label(L, 'm', 8, 9, 4, 2, 'Sí', dy=2, ink=YES_INK)
-    simple_label(L, 'm', 7, 12, 6, 2, 'No', dy=2, ink=YES_INK)
+    simple_label(L, 'm', 0, 4, 20, 2, _('¿Seguir practicando?'), dy=2)
+    simple_label(L, 'm', 8, 9, 4, 2, _('Sí'), dy=2, ink=YES_INK)
+    simple_label(L, 'm', 7, 12, 6, 2, _('No'), dy=2, ink=YES_INK)
     L.commit()
 
 
@@ -760,14 +768,14 @@ def character_select(g):
     ts0 = Tileset(g, [(0x80, 'raw', 0x1B, 0x4800, 128, None), (0x00, 'raw', 0x1B, 0x5000, 128, None)])
     ts1 = Tileset(g, [(0x80, 'raw', 0x1B, 0x6000, 128, None), (0x00, 'raw', 0x1B, 0x6800, 128, None)])
     L = Labels(g, {0: ts0, 1: ts1}, {'m': (0x1B, 0x7000, 0x7168, 20, 18), 'q': (0x1B, 0x75A0, None, 20, 8)})
-    simple_label(L, 'q', 3, 0, 14, 2, '¿Así está bien?', dy=2)
-    simple_label(L, 'q', 0, 4, 20, 2, '¿Ver las reglas?', dy=2)
+    simple_label(L, 'q', 3, 0, 14, 2, _('¿Así está bien?'), dy=2)
+    simple_label(L, 'q', 0, 4, 20, 2, _('¿Ver las reglas?'), dy=2)
     for y in (2, 6):
-        simple_label(L, 'q', 4, y, 4, 2, 'Sí', dy=2)
-        simple_label(L, 'q', 11, y, 5, 2, 'No', dy=2)
+        simple_label(L, 'q', 4, y, 4, 2, _('Sí'), dy=2)
+        simple_label(L, 'q', 11, y, 5, 2, _('No'), dy=2)
     for i, t in enumerate(STATS):
         simple_label(L, 'm', 9, 14 + i, 4, 1, t, (small, kerned), dy=0, align=0)
-    simple_label(L, 'm', 0, 16, 6, 1, 'Energía', (small,), dy=0, align=8)
+    simple_label(L, 'm', 0, 16, 6, 1, _('Energía'), (small,), dy=0, align=8)
     L.commit()
     for n, name in enumerate(NAMES):     # 72x16 names in the status window
         o = off(0x1C, 0x4000) + n * 18 * 16
@@ -775,16 +783,16 @@ def character_select(g):
         bg = common(cv.px)
         ink = collections.Counter(v for r in cv.px for v in r if v != bg).most_common(1)[0][0]
         cv.fill(bg)
-        cv.draw(fit('Guardaespaldas' if n == 14 else name, 71, title, thin), ink, x=1, y=2)
+        cv.draw(fit(_('Guardaespaldas') if n == 14 else name, 71, title, thin), ink, x=1, y=2)
         g.put_strip(o, cv, 9, 2, 9)
 
 
 def dance(g):
     """Strings of the baton dance and the vaulting box: one 256-tile sheet, two rows of tiles each."""
     seq = lambda *r: [i for a, b in r for i in range(a, b + 1)]
-    for tiles, text in ((seq((0x00, 0x06)), 'Ronda'), (seq((0x2B, 0x2F), (0x40, 0x42)), '¡Mira!'),
-                        (seq((0x43, 0x4A)), 'Listos...'), (seq((0x4B, 0x4F), (0x60, 0x63)), '¡Ahora!'),
-                        (seq((0x64, 0x6F)), '¡Excelente!'), (seq((0x80, 0x88)), '¡Qué mal!')):
+    for tiles, text in ((seq((0x00, 0x06)), _('Ronda')), (seq((0x2B, 0x2F), (0x40, 0x42)), _('¡Mira!')),
+                        (seq((0x43, 0x4A)), _('Listos...')), (seq((0x4B, 0x4F), (0x60, 0x63)), _('¡Ahora!')),
+                        (seq((0x64, 0x6F)), _('¡Excelente!')), (seq((0x80, 0x88)), _('¡Qué mal!'))):
         n = len(tiles)
         o = off(0x16, 0x4BD0)
         t = [get_tile(g.rom.orig[o + i * 16:], 0) for i in tiles + [i + 16 for i in tiles]]
@@ -803,14 +811,14 @@ def team_lists(g):
     A = lambda m: (0x46, m, m + 360, 20, 18)
     L = Labels(g, {0: ts0, 1: ts1}, {'r': A(0x7430), 'w': A(0x7700), 'p': A(0x79D0)})
     both = 'Sakura Tomoyo Touya Yukito Shaoran'
-    for m, team, right in (('r', 'Equipo rojo', 'Meiling Chiharu Takashi Fujitaka Sonomi'),
-                           ('w', 'Equipo blanco', 'Rei Rika Naoko Youko Guardaespaldas')):
+    for m, team, right in (('r', _('Equipo rojo'), 'Meiling Chiharu Takashi Fujitaka Sonomi'),
+                           ('w', _('Equipo blanco'), 'Rei Rika Naoko Youko Guardaespaldas')):
         simple_label(L, m, 0, 0, 20, 3, team, dy=4, area=(0, 160), height=24)
         for x, col in ((1, both), (10, right)):
             for i, name in enumerate(col.split()):
-                simple_label(L, m, x, 4 + 2 * i, 9, 2, name, dy=2, align=0)
-        simple_label(L, m, 7, 15, 6, 2, 'Atrás', dy=2)
-    for i, t in enumerate(['Energía'] + STATS):
+                simple_label(L, m, x, 4 + 2 * i, 9, 2, _(name), dy=2, align=0)
+        simple_label(L, m, 7, 15, 6, 2, _('Atrás'), dy=2)
+    for i, t in enumerate([_('Energía')] + STATS):
         simple_label(L, 'p', 8, 5 + 2 * i, 6, 1, t, (small,), dy=0, align=0)
     L.commit()
 
@@ -824,7 +832,7 @@ def event_number(g):
     ink = 3 if bg == 0 else 0
     cv = Canvas(48, 16)
     cv.fill(bg)
-    cv.draw(title('Prueba'), ink, y=2)
+    cv.draw(title(_('Prueba')), ink, y=2)
     for k, t in enumerate(cv.tiles()):
         g.write(o + (0x60 + k // 6 * 16 + k % 6) * 16, t)
     for n in range(10):
@@ -839,7 +847,7 @@ def event_number(g):
     o = off(0x1F, 0x6388)
     cv = Canvas(112, 16)
     cv.fill(common([sum(get_tile(d[o + i * 16:], 0), []) for i in range(28)]))
-    cv.draw(title('Exhibición'), ink, x=12, y=2)      # the row starts at column 3
+    cv.draw(title(_('Exhibición')), ink, x=12, y=2)      # the row starts at column 3
     t = cv.tiles()
     for c in range(14):
         g.write(o + c * 32, t[c] + t[14 + c])
@@ -848,7 +856,7 @@ def event_number(g):
 def congratulations(g):
     """8x16 sprites; the set goes to a free bank when the new packing is larger."""
     ts = Tileset(g, [(0x00, 'rle', 0x42, 0x782A, 0, code_site(0x0B, 0x70F0, 0x70FC))])
-    for first, h, text, y in ((0, 32, '¡Felicidades!', 6), (64, 16, '¡Qué lástima!', 1)):
+    for first, h, text, y in ((0, 32, _('¡Felicidades!'), 6), (64, 16, _('¡Qué lástima!'), 1)):
         cv = Canvas(80, h)
         cv.draw(title(text), 3, y=y, outline=1)
         t = cv.tiles()
@@ -863,16 +871,18 @@ SUBTITLE = 'Gran día de los deportes'
 
 def logo(cv, ink, bar, edge, x=0):
     """Plain title lettering (not the official logo), 126x27 px."""
-    cv.draw(double('Sakura'), ink, x=x + 2, y=2, outline=edge)
-    cv.draw(title('Card'), ink, x=x + 86, y=1)
-    cv.draw(title('Captors'), ink, x=x + 86, y=13)
-    cv.fill(bar, x, 27, 133, 3)
+    big_x, words = {'es': (2, ((86, 1, 'Card'), (86, 13, 'Captors'))), 'en': (59, ((-4, 9, 'Cardcaptor'),))}[LANG]
+    cv.draw(double('Sakura'), ink, x=x + big_x, y=2, outline=edge)
+    for dx, y, word in words:
+        cv.draw(title(word), ink, x=x + dx, y=y)
+    left, length = {'es': (0, 133), 'en': (-4, 142)}[LANG]
+    cv.fill(bar, x + left, 27, length, 3)
 
 
 def title_screen(g):
     for m, a0, a1, entry, top, badge, team, sub in (
-            (0x6A76, 0x533A, 0x6210, 0x4131, 0, (14, 6, 5, 3), 'Blanco', (0, 2)),
-            (0x6726, 0x4000, 0x4F84, 0x4137, 11, (13, 8, 6, 3), 'Rojo', (2, 1))):
+            (0x6A76, 0x533A, 0x6210, 0x4131, 0, (14, 6, 5, 3), _('Blanco'), (0, 2)),
+            (0x6726, 0x4000, 0x4F84, 0x4137, 11, (13, 8, 6, 3), _('Rojo'), (2, 1))):
         ts0 = Tileset(g, [(-128, 'rle', 0x47, a0, 0, ptr_site(8, entry))])
         ts1 = Tileset(g, [(0, 'rle', 0x47, a1, 0, ptr_site(8, entry + 3))])
         L = Labels(g, {0: ts0, 1: ts1}, {'m': (0x47, m, m + 360, 20, 18)})
@@ -883,7 +893,7 @@ def title_screen(g):
         cv.fill(white, 0, 0, cv.w, split + (1 if top else 2))
         cv.fill(white, 0, split, 116 if not top else cv.w, 14 if not top else 11)
         logo(cv, 0, 1, 2, 5)
-        cv.draw(small(SUBTITLE), sub[0], x=None, y=split + 3, outline=sub[1], area=(0, 116) if not top else None)
+        cv.draw(small(_(SUBTITLE)), sub[0], x=None, y=split + 3, outline=sub[1], area=(0, 116) if not top else None)
         L.set('m', 1, top, 18, n, cv)
         for r in range(top, top + (5 if top else 4)):        # the whole logo uses the lettering palette
             for c in range(1, 19):
@@ -902,7 +912,7 @@ def title_screen(g):
             cv.fill(ink, x, 4, 2, 2)
         L.set('m', 8, 16, 12, 1, cv)
         cv = Canvas(64, 16)
-        cv.draw(small('Presiona'), 1, y=0, outline=2)
+        cv.draw(small(_('Presiona')), 1, y=0, outline=2)
         cv.draw(small('START'), 1, y=8, outline=2)
         t = cv.tiles()
         for c in range(8):
@@ -925,23 +935,25 @@ def colour_only_notice(g):
     bg = cv.px[47][140]
     cv.fill(bg)
     logo(cv, 0, 0, bg, 5)
-    cv.draw(small(SUBTITLE), 0, y=36)
+    cv.draw(small(_(SUBTITLE)), 0, y=36)
     L.set('m', 1, 1, 18, 6, cv)
-    simple_label(L, 'm', 0, 9, 20, 7, 'Este cartucho es\nsolo para la consola\nGame Boy Color.', dy=3, ink=0)
+    simple_label(L, 'm', 0, 9, 20, 7, _('Este cartucho es\nsolo para la consola\nGame Boy Color.'), dy=3, ink=0)
     L.commit()
 
 
 # ---------------------------------------------------------------- fixed-width characters
 # The postcard editor stores character codes. The codes keep their value and place on the
 # keyboard; only their drawings change: hiragana -> lower case, katakana -> upper case.
-KEYS = ['abcdetuvwx12345', 'fghijyz¿¡!678  ', 'klmnñáéíóú90.,:', "opqrsü'\"  (); -"]
+KEYS = {'es': ['abcdetuvwx12345', 'fghijyz¿¡!678  ', 'klmnñáéíóú90.,:', "opqrsü'\"  (); -"],
+        'en': ['abcdeuvwxy12345', 'fghijz.,!?678  ', "klmno'\"-~/90+%…", 'pqrst():  ♡♪; -']}
+SIGNS = {'es': '¿¡', 'en': '"\''}                      # third page, instead of the Japanese quotes
 
 
 def keyboard(g):
     """code -> character, read from the three keyboard pages of the original."""
     d, codes = g.rom.orig, {}
     for base, up in ((0x6200, False), (0x64D0, True)):
-        for r, line in enumerate(KEYS):
+        for r, line in enumerate(KEYS[LANG]):
             cells = [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18]
             for x, ch in zip(cells, line):
                 c = d[off(0x4F, base) + (8 + 2 * r) * 20 + x]
@@ -952,7 +964,7 @@ def keyboard(g):
         last = codes.setdefault(c, last)
     codes.update({0x1A + i: chr(65 + i) for i in range(26)})
     codes.update({0x10 + i: str(i) for i in range(10)})
-    codes.update({0x00: ' ', 0x34: ';', 0x35: ':', 0x36: ',', 0x37: '.', 0x39: '?', 0x3A: '!', 0x09: '¿', 0x0A: '¡'})
+    codes.update({0x00: ' ', 0x34: ';', 0x35: ':', 0x36: ',', 0x37: '.', 0x39: '?', 0x3A: '!', 0x09: SIGNS[LANG][0], 0x0A: SIGNS[LANG][1]})
     return codes
 
 
@@ -983,6 +995,20 @@ def characters(g):
     return codes
 
 
+PRINTER = {'es': {0x7160: {4: ' Imprimiendo...'},
+                  0x73A0: {1: '   Error  01', 4: ' La impresora ', 6: 'no tiene pilas'},
+                  0x75E0: {1: '   Error  02', 3: 'Revisa que la ', 4: 'impresora esté', 5: 'encendida y   ',
+                           6: 'conectada.    '},
+                  0x7820: {1: '   Error  03', 4: ' Se atascó el ', 6: '    papel.    '},
+                  0x7A60: {1: '   Error  04', 4: ' La impresora ', 6: 'tiene una falla'}},
+           'en': {0x7160: {4: '  Printing...'},
+                  0x73A0: {1: '   Error  01', 4: 'The printer is', 6: 'out of battery.'},
+                  0x75E0: {1: '   Error  02', 3: 'Make sure the', 4: 'printer is on', 5: 'and the cable', 6: 'is connected.'},
+                  0x7820: {1: '   Error  03', 4: ' The paper is', 6: '    jammed.'},
+                  0x7A60: {1: '   Error  04', 4: 'The printer has', 6: '  a problem.'}}}
+ALBUM = {'es': ('Foto     de', '    Ant.', 'Sig.'), 'en': ('Photo    of', '    Back', 'Next')}
+
+
 def postcards(g):
     codes = characters(g)
     m = lambda base, y, x: off(0x4F, base) + y * 20 + x
@@ -993,7 +1019,7 @@ def postcards(g):
             g.write(p, fixed(new, codes))
             p = g.rom.orig.find(old, p + 1)
     ts = Tileset(g, [(0x80, 'raw', 0x4F, 0x4800, 128, None)])
-    for i, t in enumerate(('Texto', 'Cara', 'Marco', 'Impr.', 'Salir')):
+    for i, t in enumerate((_('Texto'), _('Cara'), _('Marco'), _('Impr.'), _('Salir'))):
         ids = [g.rom.orig[m(0x6200, y, i * 4 + x)] for y in (5, 6) for x in range(4)]
         px = [sum((get_tile(ts.t[c], 0)[y] for c in ids[r:r + 4]), []) for r in (0, 4) for y in range(8)]
         cv = Canvas(32, 16, px)
@@ -1005,43 +1031,39 @@ def postcards(g):
         for c, data in zip(ids, cv.tiles()):
             ts.t[c] = data
     ts.save()
-    err = {0x7160: {4: ' Imprimiendo...'},
-           0x73A0: {1: '   Error  01', 4: ' La impresora ', 6: 'no tiene pilas'},
-           0x75E0: {1: '   Error  02', 3: 'Revisa que la ', 4: 'impresora esté', 5: 'encendida y   ', 6: 'conectada.    '},
-           0x7820: {1: '   Error  03', 4: ' Se atascó el ', 6: '    papel.    '},
-           0x7A60: {1: '   Error  04', 4: ' La impresora ', 6: 'tiene una falla'}}
-    for base, rows in err.items():
+    for base, rows in PRINTER[LANG].items():
         for r in range(1, 8):
             t = rows.get(r, '').ljust(15)
             o = off(0x4F, base) + r * 32 + 3
             g.write(o, fixed(t, codes))
             g.write(o + 288, bytes([9] * 15))
-    # photo album: "Foto NNN de NNN", then the two choices
-    first = fixed('Foto     de', codes) + b'\xFF'
-    second = fixed('    Ant.', codes) + b'\x01' + fixed('Sig.', codes) + b'\xFF'
+    # photo album: "Photo NNN of NNN", then the two choices
+    first = fixed(ALBUM[LANG][0], codes) + b'\xFF'
+    second = fixed(ALBUM[LANG][1], codes) + b'\x01' + fixed(ALBUM[LANG][2], codes) + b'\xFF'
     assert len(first + second) <= 28                        # code follows
     g.rom.put(9, 0x5B7F, (first + second).ljust(28, b'\xFF'), '0000007d43')
     g.rom.put(9, 0x5BA5, (0x5B7F + len(first)).to_bytes(2, 'little'), '8e5b')
     g.rom.put(9, 0x5B66, b'\x0E', '02')
     g.rom.put(9, 0x5B77, b'\x07', '0a')
     # developer screens
-    g.rom.put(5, 0x40D7, fixed('Card Captors', codes), '9a0fb8')
+    g.rom.put(5, 0x40D7, fixed({'es': 'Card Captors', 'en': 'Cardcaptor  '}[LANG], codes), '9a0fb8')
     return codes
 
 
 FULL_NAMES = ['Sakura Kinomoto', 'Tomoyo Daidouji', 'Meiling Li', 'Shaoran Li', 'Chiharu Mihara', 'Takashi Yamazaki',
               'Rei Tachibana', 'Rika Sasaki', 'Naoko Yanagisawa', 'Touya Kinomoto', 'Yukito Tsukishiro',
               'Fujitaka Kinomoto', 'Sonomi Daidouji', 'Youko Nakagawa', 'Guardaespaldas']
+LATIN = {'es': {14: 'GUARDAESPALDAS'}, 'en': {2: 'MEILING LI', 3: 'SYAORAN LI', 9: 'TOYA KINOMOTO'}}
 
 
 def profiles(g):
-    """128x32 name strip of each profile; the romanised line at the bottom stays, except 'BODY GUARD'."""
+    """128x32 name strip of each profile; the romanised line at the bottom changes only where LATIN says so."""
     d = g.rom.orig
     for n, name in enumerate(FULL_NAMES):
         p = off(0x0B, 0x5C70) + n * 3
         o = off(d[p + 2], d[p] | d[p + 1] << 8)
-        for start, cols, h, y, text in ((0, 16, 32, 11, name), (0x400, 20, 16, 3, 'GUARDAESPALDAS')):
-            if start and n != 14:
+        for start, cols, h, y, text in ((0, 16, 32, 11, name), (0x400, 20, 16, 3, LATIN[LANG].get(n))):
+            if not text:
                 continue
             cv = g.strip(o + start, cols, h // 8, cols)
             bg = common(cv.px)
@@ -1055,13 +1077,21 @@ def short_list(g):
     """Small three-event list (modes 06 and 26)."""
     ts = Tileset(g, [(-128, 'raw', 0x15, 0x5363, 320, None)])
     L = Labels(g, {0: ts, 1: ts}, {'m': (0x15, 0x6763, None, 20, 18)})
-    simple_label(L, 'm', 0, 0, 20, 3, '¡Elige una prueba!', dy=5)
+    simple_label(L, 'm', 0, 0, 20, 3, _('¡Elige una prueba!'), dy=5)
     for y, ev in ((5, 1), (8, 4), (11, 0)):
         simple_label(L, 'm', 2, y, 16, 2, EVENTS[ev], dy=2, align=1)
     L.commit()
 
 
-def insert(rom):
+def insert(rom, lang='es'):
+    global LANG, LABELS, EVENTS, NAMES, STATS, FULL_NAMES
+    LANG = lang
+    if lang != 'es':
+        path = os.path.join(HERE, '..', 'src', f'labels_{lang}.txt')
+        rows = [l.rstrip('\n').replace('\\n', '\n').split(' = ') for l in open(path, encoding='utf-8')
+                if l.strip() and l[0] != '#']
+        LABELS = dict(rows)
+        EVENTS, NAMES, STATS, FULL_NAMES = ([_(t) for t in x] for x in (EVENTS, NAMES, STATS, FULL_NAMES))
     g = Gfx(rom)
     for step in (hud, title_cards, insert_rules, menus, event_list, score, exhibition, victory, practice_again,
                  character_select, dance, team_lists, event_number, congratulations,

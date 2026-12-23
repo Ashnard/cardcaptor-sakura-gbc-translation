@@ -1,0 +1,16 @@
+# Names the game inserts into dialogue ({NOMBRE}), in the game's order.
+Sakura
+Tomoyo
+Meiling
+Syaoran
+Chiharu
+Takashi
+Rei
+Rika
+Naoko
+Toya
+Yukito
+Fujitaka
+Sonomi
+Youko
+Bodyguard
