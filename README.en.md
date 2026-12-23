@@ -25,7 +25,7 @@ This repository **does not contain the game**. You need your own copy of the Jap
 2. Choose `patch/sakura_en.bps` and your original ROM.
 3. Play the result in an emulator or on a Game Boy Color cartridge.
 
-The patched English ROM has CRC32 `dbf2f02e` and SHA-1 `4a076911e84c1152c1c034eaff8536b9d491c076`.
+The patched English ROM has CRC32 `58f37924` and SHA-1 `d4376e2411329e68a3fa489e65581113453e7dd1`.
 
 ## Building from source
 

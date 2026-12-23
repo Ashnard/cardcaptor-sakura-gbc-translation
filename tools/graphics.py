@@ -9,6 +9,7 @@ import itertools
 import os
 
 import font
+import logo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 F = font.load(os.path.join(HERE, '..', 'src', 'font.txt'))
@@ -869,31 +870,34 @@ def congratulations(g):
 SUBTITLE = 'Gran día de los deportes'
 
 
-def logo(cv, ink, bar, edge, x=0):
-    """Plain title lettering (not the official logo), 126x27 px."""
-    big_x, words = {'es': (2, ((86, 1, 'Card'), (86, 13, 'Captors'))), 'en': (59, ((-4, 9, 'Cardcaptor'),))}[LANG]
-    cv.draw(double('Sakura'), ink, x=x + big_x, y=2, outline=edge)
-    for dx, y, word in words:
-        cv.draw(title(word), ink, x=x + dx, y=y)
-    left, length = {'es': (0, 133), 'en': (-4, 142)}[LANG]
-    cv.fill(bar, x + left, 27, length, 3)
+def spaced(text):
+    """kerned() words with clear gaps between them."""
+    words = [kerned(w) for w in text.split()]
+    return [sum((w[y] + [0] * 4 for w in words), [])[:-4] for y in range(8)]
+
+
+def title_art(cv, red):
+    """Wordmark and subtitle for one title screen (indices: ink, accent, edge, paper)."""
+    logo.wordmark(cv, small, LANG, 0, 1, 2, 3, int(red), .93 if red else 1.0)
+    rows = fit(_(SUBTITLE), 118 if red else 106, small, spaced)
+    if red:
+        logo.subtitle(cv, rows, 11, 29, 122, 0, 3)
+    else:
+        logo.subtitle(cv, rows, 0, 33, 112, 0, 3)
 
 
 def title_screen(g):
-    for m, a0, a1, entry, top, badge, team, sub in (
-            (0x6A76, 0x533A, 0x6210, 0x4131, 0, (14, 6, 5, 3), _('Blanco'), (0, 2)),
-            (0x6726, 0x4000, 0x4F84, 0x4137, 11, (13, 8, 6, 3), _('Rojo'), (2, 1))):
+    for m, a0, a1, entry, top, badge, team in (
+            (0x6A76, 0x533A, 0x6210, 0x4131, 0, (14, 6, 5, 3), _('Blanco')),
+            (0x6726, 0x4000, 0x4F84, 0x4137, 11, (12, 8, 7, 3), _('Rojo'))):
         ts0 = Tileset(g, [(-128, 'rle', 0x47, a0, 0, ptr_site(8, entry))])
         ts1 = Tileset(g, [(0, 'rle', 0x47, a1, 0, ptr_site(8, entry + 3))])
         L = Labels(g, {0: ts0, 1: ts1}, {'m': (0x47, m, m + 360, 20, 18)})
         n = 5 if top else 6
         cv = L.canvas('m', 1, top, 18, n)
-        white = 3
-        split = 28 if top else 32
-        cv.fill(white, 0, 0, cv.w, split + (1 if top else 2))
-        cv.fill(white, 0, split, 116 if not top else cv.w, 14 if not top else 11)
-        logo(cv, 0, 1, 2, 5)
-        cv.draw(small(_(SUBTITLE)), sub[0], x=None, y=split + 3, outline=sub[1], area=(0, 116) if not top else None)
+        cv.fill(3, 0, 0, cv.w, 40 if top else 34)
+        cv.fill(3, 0, 32, cv.w if top else 116, None if top else 14)
+        title_art(cv, bool(top))
         L.set('m', 1, top, 18, n, cv)
         for r in range(top, top + (5 if top else 4)):        # the whole logo uses the lettering palette
             for c in range(1, 19):
@@ -922,10 +926,30 @@ def title_screen(g):
 
 def badge_text(cv, team, red):
     if red:
-        cv.fill(2, 6, 2, 38, 22)
+        clean_cap(cv)
+        cv.draw(title(team), 3, x=17, y=6, outline=0)
     else:
         cv.fill(3, 0, 0, 40, 22)
-    cv.draw(title(team, 0 if not red else 1), 3, x=9 if red else 1, y=6 if red else 5, outline=0)
+        cv.draw(fit(team, 38, title, tight), 0, x=1, y=5)
+
+
+def clean_cap(cv):
+    """Remove the kanji from the red cap, keeping the outline of the original silhouette."""
+    outside, todo = set(), [(55, 2)]
+    while todo:
+        x, y = p = todo.pop()
+        if p not in outside and 0 <= x < cv.w and 0 <= y < cv.h and cv.px[y][x]:
+            outside.add(p)
+            todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    near = lambda x, y, n: any((x + i, y + j) in outside for i in range(-n, n + 1) for j in range(-n, n + 1))
+    for y in range(3, 22):
+        for x in range(14 if y < 10 else 12 if y < 15 else 13, 54):
+            if (x, y) not in outside:
+                cv.px[y][x] = 0 if near(x, y, 1) else 1 if x > 30 and near(x, y, 3) else 2
+    cv.fill(2, 2, 21, 48, 3)                            # brim, and a scrap of the old logo
+    for y, x0, x1 in ((19, 12, 14), (20, 14, 16), (21, 16, 19), (22, 19, 50)):
+        cv.fill(0, x0, y, x1 - x0, 1)                   # lower seam of the cap
+    cv.fill(3, 21, 23, 33, 1)
 
 
 def colour_only_notice(g):
@@ -934,7 +958,7 @@ def colour_only_notice(g):
     cv = L.canvas('m', 1, 1, 18, 6)
     bg = cv.px[47][140]
     cv.fill(bg)
-    logo(cv, 0, 0, bg, 5)
+    logo.wordmark(cv, small, LANG, 0, 0, bg, bg, 0)
     cv.draw(small(_(SUBTITLE)), 0, y=36)
     L.set('m', 1, 1, 18, 6, cv)
     simple_label(L, 'm', 0, 9, 20, 7, _('Este cartucho es\nsolo para la consola\nGame Boy Color.'), dy=3, ink=0)
