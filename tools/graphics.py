@@ -105,6 +105,9 @@ def title(text, gap=1, face=T):
                 g[0][w // 2:w // 2 + 2], g[1][w // 2 - 1:w // 2 + 1] = [1, 1], [1, 1]
         elif c in '¡¿':
             g = [[0] * w for _ in range(3)] + [r[::-1] for r in g[:10][::-1]]
+        if c == 'j' and rows[0]:     # its tail goes under the letter before
+            rows = [r[:-2] + [a | b for a, b in zip(r[-2:], x)] + x[2:] + [0] * gap for r, x in zip(rows, g)]
+            continue
         rows = [r + x + [0] * gap for r, x in zip(rows, g)]
     return trim(rows)
 
@@ -119,12 +122,12 @@ def tuck_j(text):
 
 
 def compact(text):
-    """small() with a 3 px S and a 2 px r, for names that must fit a 32 px portrait."""
+    """kerned() with a 3 px S and a 2 px r, for names that must fit a 32 px portrait."""
     saved = F['S'], F['r']
     F['S'] = (4, ['   ', ' ##', '#  ', ' # ', '  #', '  #', '## ', '   '])
     F['r'] = (3, ['  ', '  ', '  ', '##', '# ', '# ', '# ', '  '])
     try:
-        return small(text)
+        return kerned(text)
     finally:
         F['S'], F['r'] = saved
 
@@ -791,8 +794,9 @@ def character_select(g):
 def dance(g):
     """Strings of the baton dance and the vaulting box: one 256-tile sheet, two rows of tiles each."""
     seq = lambda *r: [i for a, b in r for i in range(a, b + 1)]
+    ready = 'Listos...' if LANG == 'es' else _('¡Marcas!')      # only one call here, not "Ready... Set..."
     for tiles, text in ((seq((0x00, 0x06)), _('Ronda')), (seq((0x2B, 0x2F), (0x40, 0x42)), _('¡Mira!')),
-                        (seq((0x43, 0x4A)), _('Listos...')), (seq((0x4B, 0x4F), (0x60, 0x63)), _('¡Ahora!')),
+                        (seq((0x43, 0x4A)), ready), (seq((0x4B, 0x4F), (0x60, 0x63)), _('¡Ahora!')),
                         (seq((0x64, 0x6F)), _('¡Excelente!')), (seq((0x80, 0x88)), _('¡Qué mal!'))):
         n = len(tiles)
         o = off(0x16, 0x4BD0)

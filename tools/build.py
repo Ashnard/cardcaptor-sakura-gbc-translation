@@ -62,7 +62,7 @@ def enc(text):
 # shared start of every fortune message
 FORTUNE = '{}\n\n<nokey>' + '• <F1>' * 16 + '\n\n{}'
 FORTUNE = FORTUNE.format(*{'es': ('Veamos cómo será tu suerte de hoy...', '¡Ya salió el resultado!'),
-                           'en': ("Let's see what your fortune is for today...", 'The results are in!')}[LANG])
+                           'en': ("Let's take a look at your fortune for today...", 'The results are in!')}[LANG])
 TOKEN = re.compile(r'<(\w+)>|\{(\w+)\}|(\|)|( )|([^<{| ]+)')
 
 

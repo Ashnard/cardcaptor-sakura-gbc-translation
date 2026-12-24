@@ -24,8 +24,8 @@ Este repositorio **no contiene el juego**. Necesitas tu propia copia de la ROM j
 | | ROM original | ROM traducida |
 |---|---|---|
 | Tamaño | 2 097 152 bytes | 2 097 152 bytes |
-| CRC32 | `f78f7998` | `e39c979c` |
-| SHA-1 | `1809154979b289750b572a61da1dc93b1b76360f` | `79c71bc536d786ee03b71d87272ded2cd11205c8` |
+| CRC32 | `f78f7998` | `0e0a3163` |
+| SHA-1 | `1809154979b289750b572a61da1dc93b1b76360f` | `a0fab8b7a734e56c4e5518cc91ed121d71f433e0` |
 
 1. Abre un aplicador de parches BPS, como Flips o Rom Patcher JS.
 2. Elige `patch/sakura_es.bps` y tu ROM original.

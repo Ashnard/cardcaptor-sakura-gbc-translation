@@ -161,7 +161,7 @@ Sakura heads off to school, cheerful as ever.♪
 
 "Can you really behave yourself?"
 
-"'Course I can!"|"All right! Then it's settled!"
+"Sure I can!"|"All right! Then it's settled!"
 
 "I'll be cheerin' for ya! Give it your best, Sakura!"
 
@@ -481,7 +481,7 @@ Fireworks are booming over the schoolyard of Tomoeda Elementary School.
 <snd02>"Hanyaaa~"<key>|"No way... I really believed the Red Team would win..."
 
 [16:004]
-<snd01>"Yaaay!"<key>|"Go, White Team!! Let's do our best next time, too!"
+<snd01>"Yaaay!"<key>|"That's our White Team!! Let's do our best next time, too!"
 
 [16:005]
 <snd02>"Hoeeee..."<key>|"Aww... We're trying so hard. Why did we lose?"
@@ -531,9 +531,9 @@ Now do your best and aim for the championship!
 You can only link once a day! See you tomorrow!♡
 
 [19:003 end=none]
-Now linking with a friend.
+You're about to link with a friend.
 
-When you're both ready, one of you press START.
+When you're both ready, one of you should press START.
 
 [19:004 end=key]
 Link error.|Please start over from the beginning.
