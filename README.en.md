@@ -22,7 +22,7 @@ This repository **does not contain the game**. You need your own copy of the Jap
 (2,097,152 bytes, CRC32 `f78f7998`, SHA-1 `1809154979b289750b572a61da1dc93b1b76360f`).
 
 1. Open a BPS patcher such as Flips or Rom Patcher JS.
-2. Choose `patch/sakura_en.bps` and your original ROM.
+2. Download the English patch from [Releases](https://github.com/Ashnard/cardcaptor-sakura-gbc-translation/releases) (or use `patch/sakura_en.bps`), then choose it along with your original ROM.
 3. Play the result in an emulator or on a Game Boy Color cartridge.
 
 The patched English ROM has CRC32 `3ff4895a` and SHA-1 `cafb76cb1888419b7b2cd75ad0bc34c4ef170805`.

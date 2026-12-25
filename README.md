@@ -28,7 +28,7 @@ Este repositorio **no contiene el juego**. Necesitas tu propia copia de la ROM j
 | SHA-1 | `1809154979b289750b572a61da1dc93b1b76360f` | `a0fab8b7a734e56c4e5518cc91ed121d71f433e0` |
 
 1. Abre un aplicador de parches BPS, como Flips o Rom Patcher JS.
-2. Elige `patch/sakura_es.bps` y tu ROM original.
+2. Descarga el parche en español desde [Releases](https://github.com/Ashnard/cardcaptor-sakura-gbc-translation/releases) (o usa `patch/sakura_es.bps`) y elígelo junto con tu ROM original.
 3. Juega el archivo resultante en un emulador o en un cartucho para Game Boy Color.
 
 ## Compilar desde el código
