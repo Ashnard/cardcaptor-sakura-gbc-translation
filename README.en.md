@@ -56,3 +56,8 @@ The results go to `build/`. The dialogue is in `src/script_en.txt` and the graph
   (Claude, by Anthropic) and may contain mistakes.
 
 Non-profit fan project, not affiliated with CLAMP, Kodansha, NEP21 or MTO, who own their respective works.
+
+## License
+
+The tools and the translations are under the [MIT License](LICENSE). The game, its characters and its original
+artwork belong to their respective owners and are not covered by it.

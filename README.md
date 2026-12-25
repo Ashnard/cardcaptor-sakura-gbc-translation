@@ -59,3 +59,8 @@ Para la versión en inglés, usa `en` en lugar de `es`.
 
 Proyecto de fans, sin fines de lucro y sin relación con CLAMP, Kodansha, NEP21 ni MTO, dueños de sus
 respectivas obras.
+
+## Licencia
+
+Las herramientas y las traducciones están bajo la [licencia MIT](LICENSE). El juego, sus personajes y su
+arte original pertenecen a sus dueños y no están cubiertos por ella.
